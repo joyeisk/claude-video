@@ -389,7 +389,7 @@ const SCurve: React.FC = () => {
 						strokeDashoffset={1 - actP}
 					/>
 					<line x1={x(9)} x2={x(9)} y1={y(47.3)} y2={y(37.2)} stroke={C.white} strokeWidth={4} strokeDasharray="10 8" opacity={tag} />
-					<circle cx={x(9)} cy={y(37.2)} r={16} fill={C.orange} opacity={actP} />
+					<circle cx={x(9)} cy={y(37.2)} r={16} fill={C.orange} opacity={interpolate(actP, [0.95, 1], [0, 1], clamp)} />
 					<text x={20} y={H + 50} fill={C.muted} fontSize={30} fontFamily={FONT}>
 						Jan 2026
 					</text>
