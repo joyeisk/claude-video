@@ -16,6 +16,7 @@ export const C = {
 	greenBright: '#22C55E',
 	teal: '#00A6A7',
 	orange: '#F2A45D',
+	red: '#EF4444',
 	white: '#FFFFFF',
 	muted: '#9FB3C8',
 	line: 'rgba(255,255,255,0.12)',
