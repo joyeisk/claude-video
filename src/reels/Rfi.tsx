@@ -128,11 +128,11 @@ const Tracker: React.FC<{dur: number}> = () => (
 const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>RFI, NCR & serahan<br />takkan tercicir lagi</>} />;
 
 const SCENES: Scene[] = [
-	{id: 'sent', dur: 90, Comp: Sent},
-	{id: 'questions', dur: 120, Comp: Questions},
-	{id: 'stuck', dur: 75, Comp: Stuck},
-	{id: 'tracker', dur: 120, Comp: Tracker},
-	{id: 'cta', dur: 105, Comp: CtaScene},
+	{id: 'sent', dur: 90, Comp: Sent, bg: 'bg-structure.png'},
+	{id: 'questions', dur: 120, Comp: Questions, bg: 'bg-structure.png'},
+	{id: 'stuck', dur: 75, Comp: Stuck, bg: 'bg-structure.png'},
+	{id: 'tracker', dur: 120, Comp: Tracker, bg: 'bg-structure.png'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-structure.png'},
 ];
 export const RFI_FRAMES = totalFrames(SCENES);
 export const ReelRfi: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;

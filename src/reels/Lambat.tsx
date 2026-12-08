@@ -26,13 +26,13 @@ const Week: React.FC<{label: string; from: number; to: number; tail: React.React
 );
 
 const Week1: React.FC<{dur: number}> = ({dur}) => (
-	<PhotoBg src="site-frame.png" dur={dur}>
+	<PhotoBg src="bg-structure.png" dur={dur}>
 		<Week label="Minggu ni progress lambat" from={0} to={-2} tail={<>Takde siapa risau. 🤷</>} />
 	</PhotoBg>
 );
 
 const Week2: React.FC<{dur: number}> = ({dur}) => (
-	<PhotoBg src="site-earthworks.png" dur={dur}>
+	<PhotoBg src="bg-mud.png" dur={dur}>
 		<Week label="Minggu depan, lambat lagi" from={-2} to={-4} tail={<>Pun takde siapa risau. 😴</>} />
 	</PhotoBg>
 );
@@ -111,9 +111,9 @@ const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>Nampak lambat <Hi>s
 const SCENES: Scene[] = [
 	{id: 'week1', dur: 75, Comp: Week1},
 	{id: 'week2', dur: 75, Comp: Week2},
-	{id: 'later', dur: 90, Comp: Later},
-	{id: 'curve', dur: 165, Comp: Curve},
-	{id: 'cta', dur: 105, Comp: CtaScene},
+	{id: 'later', dur: 90, Comp: Later, bg: 'bg-mud.png'},
+	{id: 'curve', dur: 165, Comp: Curve, bg: 'bg-mud.png'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-mud.png'},
 ];
 export const LAMBAT_FRAMES = totalFrames(SCENES);
 export const ReelLambat: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;

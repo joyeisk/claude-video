@@ -53,7 +53,7 @@ export const Caption: React.FC<{children: React.ReactNode; delay?: number; size?
 	color = C.white,
 }) => (
 	<Rise delay={delay}>
-		<div style={{fontSize: size, fontWeight: 900, lineHeight: 1.1, letterSpacing: -2, color, textAlign: 'center'}}>
+		<div style={{fontSize: size, fontWeight: 900, lineHeight: 1.1, letterSpacing: -2, color, textAlign: 'center', textShadow: '0 4px 24px rgba(0,0,0,0.75)'}}>
 			{children}
 		</div>
 	</Rise>
@@ -84,7 +84,7 @@ export const Count: React.FC<{from?: number; to: number; delay: number; dur?: nu
 export const Card: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
 	<div
 		style={{
-			background: C.navyCard,
+			background: 'rgba(16,38,62,0.9)',
 			border: `2px solid ${C.line}`,
 			borderRadius: 32,
 			padding: 44,
@@ -100,15 +100,15 @@ export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactN
 	src,
 	dur,
 	children,
-	tint = 0.9,
+	tint = 0.55,
 }) => {
 	const frame = useCurrentFrame();
 	const zoom = interpolate(frame, [0, dur], [1.18, 1.0]);
 	return (
 		<AbsoluteFill>
-			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`}} />
+			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'brightness(1.25) saturate(1.15)'}} />
 			<AbsoluteFill
-				style={{background: `linear-gradient(180deg, rgba(6,17,42,${tint - 0.3}), rgba(6,17,42,${tint}))`}}
+				style={{background: `linear-gradient(180deg, rgba(6,17,42,${tint - 0.35}), rgba(6,17,42,${tint - 0.15}) 55%, rgba(6,17,42,${tint}))`}}
 			/>
 			{children}
 		</AbsoluteFill>
@@ -124,34 +124,31 @@ export const Cta: React.FC<{line: React.ReactNode}> = ({line}) => {
 	const frame = useCurrentFrame();
 	const pulse = 1 + Math.sin(frame / 6) * 0.025;
 	const strike = interpolate(frame, [24, 36], [0, 100], clamp);
+	const tilt = interpolate(frame, [0, 40], [8, 0], {...clamp, easing: Easing.out(Easing.cubic)});
 	return (
-		<AbsoluteFill
-			style={{
-				background: `radial-gradient(circle at 50% 35%, #16336a 0%, ${C.navyDeep} 75%)`,
-				alignItems: 'center',
-				justifyContent: 'center',
-				padding: '160px 70px 380px',
-				gap: 34,
-			}}
-		>
-			<Caption size={58}>{line}</Caption>
-			<Rise delay={6}>
-				<div style={{background: C.white, borderRadius: 32, padding: '30px 44px'}}>
-					<Img src={staticFile('logo.png')} style={{width: 620}} />
+		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', padding: '170px 60px 380px', gap: 28}}>
+			<Caption size={56}>{line}</Caption>
+			<Rise delay={4}>
+				<div style={{transform: `perspective(1400px) rotateX(${tilt}deg)`}}>
+					<Img
+						src={staticFile('dashboard-real.png')}
+						style={{width: 860, borderRadius: 22, boxShadow: '0 30px 90px rgba(0,0,0,0.6)', border: '3px solid rgba(255,255,255,0.15)'}}
+					/>
 				</div>
 			</Rise>
+			<Rise delay={10}>
+				<Img src={staticFile('logo-white.png')} style={{width: 460}} />
+			</Rise>
 			<Rise delay={14}>
-				<div style={{display: 'flex', alignItems: 'baseline', gap: 28, color: C.white}}>
-					<span style={{fontSize: 150, fontWeight: 900, letterSpacing: -4}}>RM88</span>
-					<span style={{position: 'relative', fontSize: 60, fontWeight: 700, color: C.muted}}>
+				<div style={{display: 'flex', alignItems: 'baseline', gap: 26, color: C.white}}>
+					<span style={{fontSize: 130, fontWeight: 900, letterSpacing: -4, lineHeight: 1}}>RM88</span>
+					<span style={{position: 'relative', fontSize: 56, fontWeight: 700, color: C.muted}}>
 						RM111
-						<span
-							style={{position: 'absolute', left: 0, top: '52%', height: 6, width: `${strike}%`, background: C.orange}}
-						/>
+						<span style={{position: 'absolute', left: 0, top: '52%', height: 6, width: `${strike}%`, background: C.orange}} />
 					</span>
 				</div>
 			</Rise>
-			<Caption delay={30} size={44} color={C.orange}>
+			<Caption delay={30} size={42} color={C.orange}>
 				100 pembeli pertama je 🔥
 			</Caption>
 			<Rise delay={40}>
@@ -161,7 +158,7 @@ export const Cta: React.FC<{line: React.ReactNode}> = ({line}) => {
 						color: C.white,
 						fontSize: 44,
 						fontWeight: 800,
-						padding: '28px 44px',
+						padding: '26px 44px',
 						borderRadius: 999,
 						transform: `scale(${pulse})`,
 						boxShadow: '0 12px 40px rgba(17,145,74,0.5)',
@@ -174,7 +171,21 @@ export const Cta: React.FC<{line: React.ReactNode}> = ({line}) => {
 	);
 };
 
-export type Scene = {id: string; dur: number; Comp: React.FC<{dur: number}>};
+export const Backdrop: React.FC<{src: string; dur: number}> = ({src, dur}) => {
+	const frame = useCurrentFrame();
+	const zoom = interpolate(frame, [0, dur], [1.12, 1.2]);
+	return (
+		<AbsoluteFill>
+			<Img
+				src={staticFile(src)}
+				style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'blur(6px) brightness(0.85) saturate(1.2)'}}
+			/>
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(6,17,42,0.25), rgba(6,17,42,0.6))'}} />
+		</AbsoluteFill>
+	);
+};
+
+export type Scene = {id: string; dur: number; Comp: React.FC<{dur: number}>; bg?: string};
 
 export const totalFrames = (scenes: Scene[]) => scenes.reduce((a, s) => a + s.dur, 0);
 
@@ -189,6 +200,7 @@ export const Reel: React.FC<{scenes: Scene[]; music?: string}> = ({scenes, music
 				return (
 					<Sequence key={s.id} from={start} durationInFrames={s.dur} name={s.id}>
 						<SceneFade dur={s.dur}>
+							{s.bg ? <Backdrop src={s.bg} dur={s.dur} /> : null}
 							<s.Comp dur={s.dur} />
 						</SceneFade>
 					</Sequence>

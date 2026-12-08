@@ -62,7 +62,7 @@ const Rain: React.FC<{dur: number}> = ({dur}) => {
 		return <div key={i} style={{position: 'absolute', left: x, top: y, width: 4, height: 90, background: 'rgba(180,210,255,0.45)', transform: 'rotate(12deg)'}} />;
 	});
 	return (
-		<PhotoBg src="site-earthworks.png" dur={dur} tint={0.85}>
+		<PhotoBg src="bg-rain.png" dur={dur} tint={0.5}>
 			<AbsoluteFill>{drops}</AbsoluteFill>
 			<Safe>
 				<Caption size={60} color={C.muted}>
@@ -165,11 +165,11 @@ const Log: React.FC<{dur: number}> = () => {
 const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>Rekod mesin & manpower<br />dalam satu Excel</>} />;
 
 const SCENES: Scene[] = [
-	{id: 'invoice', dur: 90, Comp: Invoice},
+	{id: 'invoice', dur: 90, Comp: Invoice, bg: 'bg-rain.png'},
 	{id: 'rain', dur: 90, Comp: Rain},
-	{id: 'empty', dur: 105, Comp: Empty},
-	{id: 'log', dur: 120, Comp: Log},
-	{id: 'cta', dur: 105, Comp: CtaScene},
+	{id: 'empty', dur: 105, Comp: Empty, bg: 'bg-rain.png'},
+	{id: 'log', dur: 120, Comp: Log, bg: 'bg-rain.png'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-rain.png'},
 ];
 export const EXCAVATOR_FRAMES = totalFrames(SCENES);
 export const ReelExcavator: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;
