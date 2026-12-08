@@ -10,8 +10,8 @@ const Week: React.FC<{label: string; from: number; to: number; tail: React.React
 	to,
 	tail,
 }) => (
-	<Safe>
-		<Caption size={60} color={C.muted}>
+	<Safe top>
+		<Caption size={60}>
 			{label}
 		</Caption>
 		<Pop delay={4}>
@@ -26,23 +26,24 @@ const Week: React.FC<{label: string; from: number; to: number; tail: React.React
 );
 
 const Week1: React.FC<{dur: number}> = ({dur}) => (
-	<PhotoBg src="bg-structure.png" dur={dur}>
+	<PhotoBg src="photo-v-site-aerial-crane.jpg" dur={dur} boost={1}>
 		<Week label="Minggu ni progress lambat" from={0} to={-2} tail={<>Takde siapa risau. 🤷</>} />
 	</PhotoBg>
 );
 
 const Week2: React.FC<{dur: number}> = ({dur}) => (
-	<PhotoBg src="bg-mud.png" dur={dur}>
+	<PhotoBg src="photo-v-engineer-drawing-crane.jpg" dur={dur} boost={1} pos="30% 50%">
 		<Week label="Minggu depan, lambat lagi" from={-2} to={-4} tail={<>Pun takde siapa risau. 😴</>} />
 	</PhotoBg>
 );
 
-const Later: React.FC<{dur: number}> = () => {
+const Later: React.FC<{dur: number}> = ({dur}) => {
 	const frame = useCurrentFrame();
 	const shake = frame > 30 && frame < 50 ? Math.sin(frame * 2.1) * 10 : 0;
 	return (
-		<Safe>
-			<Caption size={64} color={C.muted}>
+		<PhotoBg src="photo-v-site-sunset-lights.jpg" dur={dur} boost={1}>
+		<Safe top>
+			<Caption size={64}>
 				Dua bulan kemudian…
 			</Caption>
 			<div style={{transform: `translateX(${shake}px)`}}>
@@ -56,6 +57,7 @@ const Later: React.FC<{dur: number}> = () => {
 				Baru perasan. <Hi color={C.orange}>Nak kejar dah payah.</Hi> 😰
 			</Caption>
 		</Safe>
+		</PhotoBg>
 	);
 };
 
@@ -99,7 +101,7 @@ const Curve: React.FC<{dur: number}> = () => {
 					</div>
 				</Card>
 			</Rise>
-			<Caption delay={70} size={36} color={C.muted}>
+			<Caption delay={70} size={36}>
 				S-Curve dari workbook · data projek demo
 			</Caption>
 		</Safe>
@@ -111,9 +113,9 @@ const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>Nampak lambat <Hi>s
 const SCENES: Scene[] = [
 	{id: 'week1', dur: 75, Comp: Week1},
 	{id: 'week2', dur: 75, Comp: Week2},
-	{id: 'later', dur: 90, Comp: Later, bg: 'bg-mud.png'},
-	{id: 'curve', dur: 165, Comp: Curve, bg: 'bg-mud.png'},
-	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-mud.png'},
+	{id: 'later', dur: 90, Comp: Later},
+	{id: 'curve', dur: 165, Comp: Curve, bg: 'photo-laptop-scurve-desk.jpg'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'photo-v-surveyor-crane-sunrise.jpg'},
 ];
 export const LAMBAT_FRAMES = totalFrames(SCENES);
 export const ReelLambat: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;

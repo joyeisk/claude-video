@@ -1,8 +1,8 @@
 // Reel: "RFI dah hantar tiga minggu lepas" — can you answer 3 questions in 10 seconds?
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {C} from '../theme';
-import {Caption, Card, Count, Cta, Hi, Pop, Reel, Rise, Safe, Scene, clamp, totalFrames} from '../kit';
+import {Caption, Card, Count, Cta, Hi, PhotoBg, Pop, Reel, Rise, Safe, Scene, clamp, totalFrames} from '../kit';
 
 const Sent: React.FC<{dur: number}> = () => (
 	<Safe>
@@ -39,7 +39,7 @@ const Questions: React.FC<{dur: number}> = ({dur}) => {
 		<Safe gap={36}>
 			<Rise>
 				<div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22}}>
-					<div style={{fontSize: 56, color: C.muted, fontWeight: 800}}>Jawab dalam</div>
+					<div style={{fontSize: 56, color: C.white, fontWeight: 800, textShadow: '0 4px 24px rgba(0,0,0,0.75)'}}>Jawab dalam</div>
 					<div
 						style={{
 							fontSize: 110,
@@ -69,25 +69,22 @@ const Questions: React.FC<{dur: number}> = ({dur}) => {
 	);
 };
 
-const Stuck: React.FC<{dur: number}> = () => {
-	const frame = useCurrentFrame();
-	const swing = Math.sin(frame / 7) * 6;
-	return (
-		<Safe>
-			<Caption size={70} color={C.muted}>
+// The crane's hanging load in the photo is the visual metaphor for a "hanging" RFI.
+const Stuck: React.FC<{dur: number}> = ({dur}) => (
+	<PhotoBg src="photo-v-surveyor-crane-sunrise.jpg" dur={dur} boost={1}>
+		<AbsoluteFill style={{padding: '190px 80px 0'}}>
+			<Caption size={66}>
 				Tak boleh jawab<br />dalam 10 saat?
 			</Caption>
-			<Pop delay={10}>
-				<div style={{textAlign: 'center', fontSize: 200, transform: `rotate(${swing}deg)`, transformOrigin: 'top center'}}>
-					🪝
-				</div>
-			</Pop>
-			<Caption delay={18} size={100}>
-				RFI tu tengah <Hi color={C.orange}>tergantung.</Hi>
+		</AbsoluteFill>
+		<AbsoluteFill style={{padding: '0 70px', top: 880}}>
+			<Caption delay={14} size={104}>
+				RFI tu tengah<br />
+				<Hi color={C.orange}>tergantung.</Hi>
 			</Caption>
-		</Safe>
-	);
-};
+		</AbsoluteFill>
+	</PhotoBg>
+);
 
 const ITEMS = [
 	{id: 'RFI-012', t: 'Saiz bukaan tingkap', s: 'Ditutup', c: C.greenBright, d: '—'},
@@ -128,11 +125,11 @@ const Tracker: React.FC<{dur: number}> = () => (
 const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>RFI, NCR & serahan<br />takkan tercicir lagi</>} />;
 
 const SCENES: Scene[] = [
-	{id: 'sent', dur: 90, Comp: Sent, bg: 'bg-structure.png'},
-	{id: 'questions', dur: 120, Comp: Questions, bg: 'bg-structure.png'},
-	{id: 'stuck', dur: 75, Comp: Stuck, bg: 'bg-structure.png'},
-	{id: 'tracker', dur: 120, Comp: Tracker, bg: 'bg-structure.png'},
-	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-structure.png'},
+	{id: 'sent', dur: 90, Comp: Sent, bg: 'photo-engineer-redline-drawings.jpg'},
+	{id: 'questions', dur: 120, Comp: Questions, bg: 'photo-v-engineer-drawing-crane.jpg'},
+	{id: 'stuck', dur: 75, Comp: Stuck},
+	{id: 'tracker', dur: 120, Comp: Tracker, bg: 'photo-meeting-drawings.jpg'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'photo-laptop-dashboard-window.jpg'},
 ];
 export const RFI_FRAMES = totalFrames(SCENES);
 export const ReelRfi: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;

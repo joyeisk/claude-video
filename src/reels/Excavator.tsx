@@ -10,7 +10,7 @@ const Invoice: React.FC<{dur: number}> = () => {
 	const stampO = interpolate(frame, [38, 42], [0, 1], clamp);
 	return (
 		<Safe>
-			<Caption size={64} color={C.muted}>
+			<Caption size={64}>
 				Invoice sewa masuk 📄
 			</Caption>
 			<Rise delay={6}>
@@ -62,10 +62,10 @@ const Rain: React.FC<{dur: number}> = ({dur}) => {
 		return <div key={i} style={{position: 'absolute', left: x, top: y, width: 4, height: 90, background: 'rgba(180,210,255,0.45)', transform: 'rotate(12deg)'}} />;
 	});
 	return (
-		<PhotoBg src="bg-rain.png" dur={dur} tint={0.5}>
+		<PhotoBg src="photo-rain-mud-engineer.jpg" dur={dur} boost={1} pos="35% 50%">
 			<AbsoluteFill>{drops}</AbsoluteFill>
-			<Safe>
-				<Caption size={60} color={C.muted}>
+			<Safe top>
+				<Caption size={60}>
 					Dalam kepala engineer:
 				</Caption>
 				<Caption delay={8} size={96}>
@@ -84,7 +84,7 @@ const Empty: React.FC<{dur: number}> = () => {
 	const blink = Math.floor(frame / 12) % 2 === 0 ? 1 : 0;
 	return (
 		<Safe>
-			<Caption size={66} color={C.muted}>
+			<Caption size={66}>
 				Dalam rekod?
 			</Caption>
 			<Rise delay={6}>
@@ -165,11 +165,11 @@ const Log: React.FC<{dur: number}> = () => {
 const CtaScene: React.FC<{dur: number}> = () => <Cta line={<>Rekod mesin & manpower<br />dalam satu Excel</>} />;
 
 const SCENES: Scene[] = [
-	{id: 'invoice', dur: 90, Comp: Invoice, bg: 'bg-rain.png'},
+	{id: 'invoice', dur: 90, Comp: Invoice, bg: 'photo-meeting-drawings.jpg'},
 	{id: 'rain', dur: 90, Comp: Rain},
-	{id: 'empty', dur: 105, Comp: Empty, bg: 'bg-rain.png'},
-	{id: 'log', dur: 120, Comp: Log, bg: 'bg-rain.png'},
-	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'bg-rain.png'},
+	{id: 'empty', dur: 105, Comp: Empty, bg: 'photo-engineer-excavator-notes.jpg'},
+	{id: 'log', dur: 120, Comp: Log, bg: 'photo-engineer-laptop-window.jpg'},
+	{id: 'cta', dur: 105, Comp: CtaScene, bg: 'photo-v-tablet-dashboard-site.jpg'},
 ];
 export const EXCAVATOR_FRAMES = totalFrames(SCENES);
 export const ReelExcavator: React.FC = () => <Reel scenes={SCENES} music="music-reel.mp3" />;
