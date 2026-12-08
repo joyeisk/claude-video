@@ -2,6 +2,7 @@
 
 One line per reel. The daily reel task reads this to avoid repeating a topic
 and appends a line after each new reel.
+For background photos and which topic each suits, see `reels/PHOTOS.md`.
 
 | Date | Composition | Topic / hook | Product feature | Buffer |
 |---|---|---|---|---|

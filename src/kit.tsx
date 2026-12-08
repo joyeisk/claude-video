@@ -96,17 +96,19 @@ export const Card: React.FC<{children: React.ReactNode; style?: React.CSSPropert
 	</div>
 );
 
-export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactNode; tint?: number}> = ({
+// pos: CSS object-position, e.g. '70% 50%' to keep a subject on the right in view.
+export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactNode; tint?: number; pos?: string}> = ({
 	src,
 	dur,
 	children,
 	tint = 0.55,
+	pos = '50% 50%',
 }) => {
 	const frame = useCurrentFrame();
 	const zoom = interpolate(frame, [0, dur], [1.18, 1.0]);
 	return (
 		<AbsoluteFill>
-			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: 'brightness(1.25) saturate(1.15)'}} />
+			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${zoom})`, filter: 'brightness(1.25) saturate(1.15)'}} />
 			<AbsoluteFill
 				style={{background: `linear-gradient(180deg, rgba(6,17,42,${tint - 0.35}), rgba(6,17,42,${tint - 0.15}) 55%, rgba(6,17,42,${tint}))`}}
 			/>
