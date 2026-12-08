@@ -97,18 +97,20 @@ export const Card: React.FC<{children: React.ReactNode; style?: React.CSSPropert
 );
 
 // pos: CSS object-position, e.g. '70% 50%' to keep a subject on the right in view.
-export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactNode; tint?: number; pos?: string}> = ({
+// boost: brightness multiplier; 1.25 suits the dark bg-*.png set, use 1 for the bright photo-*.jpg set.
+export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactNode; tint?: number; pos?: string; boost?: number}> = ({
 	src,
 	dur,
 	children,
 	tint = 0.55,
 	pos = '50% 50%',
+	boost = 1.25,
 }) => {
 	const frame = useCurrentFrame();
 	const zoom = interpolate(frame, [0, dur], [1.18, 1.0]);
 	return (
 		<AbsoluteFill>
-			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${zoom})`, filter: 'brightness(1.25) saturate(1.15)'}} />
+			<Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${zoom})`, filter: `brightness(${boost}) saturate(1.15)`}} />
 			<AbsoluteFill
 				style={{background: `linear-gradient(180deg, rgba(6,17,42,${tint - 0.35}), rgba(6,17,42,${tint - 0.15}) 55%, rgba(6,17,42,${tint}))`}}
 			/>
@@ -118,8 +120,11 @@ export const PhotoBg: React.FC<{src: string; dur: number; children: React.ReactN
 };
 
 // Content column that keeps clear of the Reels UI (top ~10%, bottom ~20%).
-export const Safe: React.FC<{children: React.ReactNode; gap?: number}> = ({children, gap = 44}) => (
-	<AbsoluteFill style={{padding: '200px 80px 420px', justifyContent: 'center', gap}}>{children}</AbsoluteFill>
+// top: stack content from the top (y≈230) instead of centring, to keep text on the sky / wall area of a photo.
+export const Safe: React.FC<{children: React.ReactNode; gap?: number; top?: boolean}> = ({children, gap = 44, top}) => (
+	<AbsoluteFill style={{padding: top ? '230px 80px 420px' : '200px 80px 420px', justifyContent: top ? 'flex-start' : 'center', gap}}>
+		{children}
+	</AbsoluteFill>
 );
 
 export const Cta: React.FC<{line: React.ReactNode}> = ({line}) => {

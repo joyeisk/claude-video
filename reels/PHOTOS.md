@@ -3,7 +3,17 @@
 All in `public/`. The `photo-*.jpg` set is 1122x1402 (4:5). In a 1080x1920 reel,
 `objectFit: cover` crops about 15% off each side, so pass `pos` to `PhotoBg`
 (e.g. `pos="70% 50%"`) to keep the subject in view. Most have empty sky or wall
-in the top half: put the big text there. Prefer a different photo for each
+in the top half: put the big text there.
+
+**How to use the bright `photo-*.jpg` set (tested):**
+`<PhotoBg src="photo-materials-tablet.jpg" dur={dur} pos="75% 50%" boost={1}>`
+with `<Safe top>` so captions sit on the sky/wall and the subject stays clear
+below. Use white (not muted grey) for small captions on these photos. The dark
+`bg-*.png` set keeps the defaults (boost 1.25, centred `Safe`). Avoid putting
+cards over the subject; if a scene needs a card (table, log), use the photo as
+a blurred `bg` backdrop instead.
+
+Prefer a different photo for each
 scene, and rotate photos between days (check which ones recent reels used).
 
 | File | What it shows | Good for | Subject / free space |
