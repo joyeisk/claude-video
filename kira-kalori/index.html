@@ -154,6 +154,13 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="row"><button type="button" id="mCancel">Batal</button><button class="pri" id="mGo">Kira</button></div>
 </form></dialog>
 
+<dialog id="pdlg"><form class="dlg" id="pform" method="dialog">
+  <h2>Ada nota?</h2>
+  <img id="pImg" alt="Gambar makanan">
+  <label class="f">Pilihan — contoh: “2 biji”, “makan separuh je”, “teh kurang manis”, “goreng guna minyak sikit”<textarea id="pNote"></textarea></label>
+  <div class="row"><button type="button" id="pCancel">Batal</button><button class="pri" id="pGo">Kira kalori</button></div>
+</form></dialog>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -274,8 +281,16 @@ $('photo').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     const big=await resize(f,1024,.82),sm=await resize(f,200,.6);
-    analyse(PROMPT,{images:[big.blob]},sm.url);
+    pending={blob:big.blob,thumb:sm.url};
+    $('pImg').src=big.url;$('pNote').value='';$('pdlg').showModal();
   }catch(err){$('status').textContent='Gambar tak boleh dibaca. Cuba JPG atau PNG.'}
+});
+let pending=null;
+$('pCancel').onclick=()=>{pending=null;$('pdlg').close()};
+$('pform').addEventListener('submit',e=>{
+  e.preventDefault();if(!pending)return;
+  const note=$('pNote').value.trim(),p=pending;pending=null;$('pdlg').close();
+  analyse(PROMPT+(note?'\n\nNota daripada pengguna (WAJIB ikut, contohnya bilangan atau saiz yang dimakan): '+note:''),{images:[p.blob]},p.thumb);
 });
 $('manualB').onclick=()=>{$('mDesc').value='';$('mdlg').showModal()};
 $('mCancel').onclick=()=>$('mdlg').close();
