@@ -1,6 +1,6 @@
 # Background photos for reels
 
-All in `public/`. The `photo-*.jpg` set is 1122x1402 (4:5). In a 1080x1920 reel,
+All in `public/`. The `photo-v-*.jpg` set is 941x1672 (9:16, fits a reel without side crop). The other `photo-*.jpg` set is 1122x1402 (4:5). In a 1080x1920 reel,
 `objectFit: cover` crops about 15% off each side, so pass `pos` to `PhotoBg`
 (e.g. `pos="70% 50%"`) to keep the subject in view. Most have empty sky or wall
 in the top half: put the big text there.
@@ -28,6 +28,11 @@ scene, and rotate photos between days (check which ones recent reels used).
 | photo-engineer-pointing-site.jpg | Engineer on a hill pointing at large multi-block site, tablet | Progress by block / location, overview | engineer right (pos 70%); sky top |
 | photo-phone-photo-column.jpg | Phone photographing a rebar column on site | Photo log, gambar progress, defect photos | phone centre; sky top |
 | photo-rain-mud-engineer.jpg | Engineer in wet rain jacket, muddy site, storm clouds, building | Rain, EOT, lost work hours | engineer left; cloudy sky top |
+| photo-v-surveyor-crane-sunrise.jpg | Total station on tripod, tower crane lifting load, scaffolded blocks, rebar, hard hat + vest + drawings in foreground, sunrise (9:16) | Hook / opening, setting out, "hari pertama projek", general site | crane + sky top-left; foreground items bottom |
+| photo-v-tablet-dashboard-site.jpg | Rugged tablet with dashboard (plan vs actual curve, donut, gantt bars), hard hat, drawings, site + crane behind (9:16) | Solution scene, S-Curve, progress, CTA backdrop | tablet centre; site top third |
+| photo-v-site-aerial-crane.jpg | High view of active site: crane, rebar starters, excavator, lorry, materials, barriers, site office tent (9:16) | Overview, progress by block/location, materials, manpower | busy all over; sky top 25% only |
+| photo-v-engineer-drawing-crane.jpg | Engineer (white helmet, hi-vis) holding drawing facing building, crane, excavator, rebar (9:16) | Engineer POV, checking work vs drawing, RFI, inspection | engineer left; sky top-right |
+| photo-v-site-sunset-lights.jpg | Site at dusk, crane and floor lights on, wet ground reflections, rebar bundles (9:16) | "11:42 malam", working late, overtime, report malam sebelum meeting | crane + dramatic sky top; dark and moody (boost 1) |
 | bg-structure.png | Half-built concrete building, wet floor (1080x1920) | General site / progress | full frame |
 | bg-mud.png | Muddy earthworks with tyre tracks (1080x1920) | Earthworks, delay | full frame |
 | bg-rain.png | Excavator in heavy rain (1080x1920) | Rain, machine idle | full frame |
