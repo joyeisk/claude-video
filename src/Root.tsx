@@ -1,15 +1,18 @@
 import {Composition} from 'remotion';
 import {NaailPromo, TOTAL_FRAMES} from './NaailPromo';
+import {ReelExcavator, EXCAVATOR_FRAMES} from './reels/Excavator';
+import {ReelLambat, LAMBAT_FRAMES} from './reels/Lambat';
+import {ReelRfi, RFI_FRAMES} from './reels/Rfi';
+
+const v = {fps: 30, width: 1080, height: 1920} as const;
 
 export const RemotionRoot: React.FC = () => {
 	return (
-		<Composition
-			id="NaailPromo"
-			component={NaailPromo}
-			durationInFrames={TOTAL_FRAMES}
-			fps={30}
-			width={1080}
-			height={1920}
-		/>
+		<>
+			<Composition id="NaailPromo" component={NaailPromo} durationInFrames={TOTAL_FRAMES} {...v} />
+			<Composition id="ReelExcavator" component={ReelExcavator} durationInFrames={EXCAVATOR_FRAMES} {...v} />
+			<Composition id="ReelLambat" component={ReelLambat} durationInFrames={LAMBAT_FRAMES} {...v} />
+			<Composition id="ReelRfi" component={ReelRfi} durationInFrames={RFI_FRAMES} {...v} />
+		</>
 	);
 };
