@@ -4,7 +4,7 @@
 **Palette:** deep navy `#0B1A3A` / `#06112A`, white, safety yellow `#F5B800`, NAAIL green `#11914A` for the logo only
 **Type:** Inter 800/900 headlines, Inter 500 subtitles. Text is overlaid in Remotion and never baked into footage.
 
-**Claims policy:** every on-screen line below comes from the live landing page (naail-building-advanced.pages.dev, read 9 Dec 2026).
+**Copy:** the user's script, word for word. Product facts are checked against the live landing page (naail-building-advanced.pages.dev, read 9 Dec 2026).
 No hours-saved figures, no testimonials, no features that aren't in the workbook.
 
 ---
@@ -13,12 +13,12 @@ No hours-saved figures, no testimonials, no features that aren't in the workbook
 
 | # | Time | Picture | Overlay text (Malay, animated) | Motion | Sound |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:04 | **Site office desk.** Laptop, phone, A1 drawings, files, hard hat, coffee. Engineer seen from behind/shoulder down. Slow push-in (dolly) toward desk. Late-evening light, fluorescent tube + window dusk. | 0.3s: **Esok pagi progress meeting.** · 1.6s: **Report belum siap.** (yellow underline) | Headline slides up from a yellow bar; subtle 1.00→1.06 zoom | Low drone, clock tick starts, room tone, AC hum |
-| 2 | 0:04–0:09 | **Fast hand close-ups, 5 cuts ≈1s each:** (a) Alt-Tab between 3 Excel files · (b) thumb scrolling WhatsApp photo grid · (c) flipping through a site diary/file · (d) calculator + pen writing % on paper · (e) squinting at a phone photo | **Gambar dalam WhatsApp.** → **Progress dalam 3 fail.** → **Angka tak sama.** | Hard cuts on the beat, 2-frame flash between cuts | Keyboard, phone taps, paper flips, tick louder, pulse rises |
-| 3 | 0:09–0:13 | Wall clock (23:40) → wide of scattered documents → engineer rubbing neck / leaning back (back view) → hand pushes papers aside | **Malam sebelum meeting, habis masa susun report.** | Slow 1.08 zoom on clock; text types in word by word | Tension peaks, then cuts to near-silence at 12.8s |
-| 4 | 0:13–0:23 | **Transition:** a clean desk (same desk, tidied) with a laptop. Screen fills the frame → **real screen recordings**, 2s each: **Dashboard → Plan vs Actual → S-Curve → Daily Site Log → Photo Report** | 13.2s: **Rekod dalam satu workbook.** · then labels per clip: **Dashboard** · **Plan vs Actual** · **S-Curve** · **Daily Site Log** · **Photo Report (4 panel)** · sub: *Masukkan kuantiti, dashboard kira sendiri.* | Laptop push-in → screen recording in a rounded device frame, slow Ken Burns zoom on the area being clicked; yellow highlight box on the cell or chart being shown | **Music turns: calm, confident** (warm keys + soft kick), soft UI clicks |
-| 5 | 0:23–0:27 | **Meeting room/site cabin.** Laptop on a table connected to a TV/projector showing the dashboard. Engineer's hand points at the screen, others' hands holding notes nod/write (no faces). | **Bila bos tanya, buka dashboard.** · **Tunjuk progress sebenar.** | Gentle push-in, rack focus from hand to screen | Music full, light room ambience |
-| 6 | 0:27–0:30 | **End card** (navy, motion graphics) | NAAIL logo · **Site Control Advanced** · *v0.23.1* · **RM88** ~~RM111~~ · *Harga 100 pembeli pertama* · button **Beli sekarang** · naail-building-advanced.pages.dev · *Excel Windows · FPX / QR · Fail dalam 5 minit* | Logo resolves, price slides in, RM111 strike-through, button pulse | Resolve chord + soft hit |
+| 1 | 0:00–0:04 | **Site office desk.** Laptop, phone, A1 drawings, files, hard hat, coffee. Engineer seen from behind/shoulder down. Slow push-in (dolly) toward desk. Late-evening light, fluorescent tube + window dusk. | 0.3s: **Esok progress meeting,** · 1.6s: **tapi report masih tak siap?** (yellow underline) | Headline slides up from a yellow bar; subtle 1.00→1.06 zoom | Low drone, clock tick starts, room tone, AC hum |
+| 2 | 0:04–0:09 | **Fast hand close-ups, 5 cuts ≈1s each:** (a) Alt-Tab between 3 Excel files · (b) thumb scrolling WhatsApp photo grid · (c) flipping through a site diary/file · (d) calculator + pen writing % on paper · (e) squinting at a phone photo | **Progress dekat Excel.** → **Gambar dalam WhatsApp.** → **Rekod kerja pula bersepah.** (one line per cut) | Hard cuts on the beat, 2-frame flash between cuts | Keyboard, phone taps, paper flips, tick louder, pulse rises |
+| 3 | 0:09–0:13 | Wall clock (23:40) → wide of scattered documents → engineer rubbing neck / leaning back (back view) → hand pushes papers aside | **Berapa banyak masa habis setiap minggu** · **semata-mata nak kumpulkan data?** | Slow 1.08 zoom on clock; text types in word by word | Tension peaks, then cuts to near-silence at 12.8s |
+| 4 | 0:13–0:23 | **Transition:** a clean desk (same desk, tidied) with a laptop. Screen fills the frame → **real screen recordings**, 2s each: **Dashboard → Plan vs Actual → S-Curve → Daily Site Log → Photo Report** | 13.2s: **Dengan NAAIL Site Control Advanced,** · 14.5s: *urus progress, rekod kerja dan monitoring projek* · **dalam satu workbook Excel.** · then a label per clip: **Dashboard** · **Plan vs Actual** · **S-Curve** · **Daily Site Log** · **Photo Report** | Laptop push-in → screen recording in a rounded device frame, slow Ken Burns zoom on the area being clicked; yellow highlight box on the cell or chart being shown | **Music turns: calm, confident** (warm keys + soft kick), soft UI clicks |
+| 5 | 0:23–0:27 | **Meeting room/site cabin.** Laptop on a table connected to a TV/projector showing the dashboard. Engineer's hand points at the screen, others' hands holding notes nod/write (no faces). | **Kurangkan kerja berulang.** · **Lebih fokus pada projek.** | Gentle push-in, rack focus from hand to screen | Music full, light room ambience |
+| 6 | 0:27–0:30 | **End card** (navy, motion graphics) | NAAIL logo · **Site Control Advanced** · *v0.23.1* · **Dapatkan NAAIL Advanced sekarang.** · **Hanya RM88** ~~RM111~~ · *harga 100 pembeli pertama* · button **Beli sekarang** · naail-building-advanced.pages.dev · *Excel Windows · FPX / QR · Fail dalam 5 minit* | Logo resolves, price slides in, RM111 strike-through, button pulse | Resolve chord + soft hit |
 
 ---
 
@@ -56,8 +56,10 @@ These are for filming on a phone, or as prompts if a generator becomes available
 - Mix to −14 LUFS. No voice-over. All copy is on screen, because most ads are watched with the sound off.
 
 ## D. Ad copy (ready to paste)
-> Esok pagi progress meeting, report masih belum siap? 😮‍💨
-> Rekod kerja dalam satu workbook Excel. Dashboard, Plan vs Actual, S-Curve, Daily Site Log & Photo Report.
-> Masukkan kuantiti, dashboard kira sendiri.
-> NAAIL Site Control Advanced · RM88 (harga 100 pembeli pertama, lepas tu RM111).
+> Esok progress meeting, tapi report masih tak siap?
+> Progress dekat Excel. Gambar dalam WhatsApp. Rekod kerja pula bersepah.
+> Berapa banyak masa habis setiap minggu semata-mata nak kumpulkan data?
+> Dengan NAAIL Site Control Advanced, urus progress, rekod kerja dan monitoring projek dalam satu workbook Excel.
+> Kurangkan kerja berulang. Lebih fokus pada projek.
+> Dapatkan NAAIL Advanced sekarang. Hanya RM88 (harga 100 pembeli pertama, lepas tu RM111).
 > 👉 naail-building-advanced.pages.dev
