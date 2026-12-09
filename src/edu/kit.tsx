@@ -43,9 +43,14 @@ export const Pop: React.FC<{delay?: number; children: React.ReactNode; style?: R
 	return <div style={{opacity: Math.min(1, p * 1.5), transform: `scale(${0.4 + p * 0.6})`, ...style}}>{children}</div>;
 };
 
-export const SceneFade: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
+// The first scene skips the fade-in so frame 0 (the hook) is fully visible.
+export const SceneFade: React.FC<{dur: number; children: React.ReactNode; fadeIn?: boolean}> = ({
+	dur,
+	children,
+	fadeIn = true,
+}) => {
 	const frame = useCurrentFrame();
-	const o = interpolate(frame, [0, 8, dur - 8, dur], [0, 1, 1, 0], clamp);
+	const o = interpolate(frame, [0, 8, dur - 8, dur], [fadeIn ? 0 : 1, 1, 1, 0], clamp);
 	return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
@@ -272,6 +277,30 @@ export const Outro: React.FC<{line: React.ReactNode}> = ({line}) => {
 	);
 };
 
+// Banner shown from frame 0 of a hook scene: tells the viewer why to keep watching.
+export const HookBanner: React.FC<{children: React.ReactNode}> = ({children}) => {
+	const frame = useCurrentFrame();
+	const pulse = 1 + Math.sin(frame / 5) * 0.03;
+	return (
+		<div style={{display: 'flex', justifyContent: 'center'}}>
+			<div
+				style={{
+					background: C.orange,
+					color: C.navyDeep,
+					fontSize: 46,
+					fontWeight: 900,
+					padding: '18px 34px',
+					borderRadius: 999,
+					transform: `scale(${pulse})`,
+					boxShadow: '0 10px 40px rgba(242,164,93,0.45)',
+				}}
+			>
+				{children}
+			</div>
+		</div>
+	);
+};
+
 export type SceneDef = {id: string; dur: number; C: React.FC<{dur: number}>};
 
 export const sceneStarts = (scenes: SceneDef[]) => {
@@ -292,7 +321,7 @@ export const Video: React.FC<{scenes: SceneDef[]; music?: string}> = ({scenes, m
 			{music ? <Audio src={staticFile(music)} /> : null}
 			{scenes.map((s, i) => (
 				<Sequence key={s.id} from={starts[i]} durationInFrames={s.dur} name={s.id}>
-					<SceneFade dur={s.dur}>
+					<SceneFade dur={s.dur} fadeIn={i > 0}>
 						<s.C dur={s.dur} />
 					</SceneFade>
 				</Sequence>

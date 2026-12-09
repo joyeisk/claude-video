@@ -7,6 +7,7 @@ import {
 	Card,
 	Count,
 	Hi,
+	HookBanner,
 	NumHeader,
 	Outro,
 	PhotoBg,
@@ -88,7 +89,7 @@ const draw = (frame: number, a: number, b: number) =>
 
 // ---------- Scenes ----------
 const Hook: React.FC<{dur: number}> = ({dur}) => {
-	const stamp = useEnter(50, 9);
+	const stamp = useEnter(40, 9);
 	const bubble = (text: string, me: boolean, delay: number) => (
 		<Pop delay={delay} style={{alignSelf: me ? 'flex-end' : 'flex-start', maxWidth: '85%'}}>
 			<div
@@ -107,10 +108,11 @@ const Hook: React.FC<{dur: number}> = ({dur}) => {
 	);
 	return (
 		<PhotoBg src="site-frame.png" dur={dur}>
+			<HookBanner>📊 Cara kira progress yang BETUL ↓</HookBanner>
 			<div style={{display: 'flex', flexDirection: 'column', gap: 30}}>
 				<div style={{color: C.muted, fontSize: 36, fontWeight: 700}}>👔 Boss</div>
-				{bubble('Site dah berapa % ?', false, 4)}
-				{bubble('Dalam 60% kot… 😅', true, 24)}
+				{bubble('Site dah berapa % ?', false, -30)}
+				{bubble('Dalam 60% kot… 😅', true, 14)}
 			</div>
 			<div style={{display: 'flex', justifyContent: 'center', marginTop: 30}}>
 				<div
@@ -694,7 +696,7 @@ export const PROGRESS_SCENES: SceneDef[] = [
 ];
 export const PROGRESS_FRAMES = totalFrames(PROGRESS_SCENES);
 
-export const EduProgress: React.FC = () => <Video scenes={PROGRESS_SCENES} />;
+export const EduProgress: React.FC = () => <Video scenes={PROGRESS_SCENES} music="music-progress.mp3" />;
 
 // Exposed for the stills script and checks.
 export const PROGRESS_FACTS = {W_NOW, W_LAG, LAG_WEEKS};

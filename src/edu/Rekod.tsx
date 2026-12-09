@@ -7,6 +7,7 @@ import {
 	Card,
 	Count,
 	Hi,
+	HookBanner,
 	NumHeader,
 	Outro,
 	PhotoBg,
@@ -24,15 +25,16 @@ import {
 // VIDEO 1 — "7 Rekod Site Yang Selamatkan Duit Kau" (~71 s)
 
 const Hook: React.FC<{dur: number}> = ({dur}) => {
-	const stamp = useEnter(48, 9);
+	const stamp = useEnter(30, 9);
 	return (
 		<PhotoBg src="site-frame.png" dur={dur}>
-			<Caption size={96}>
+			<HookBanner>⚠️ Ramai kontraktor rugi sebab ni</HookBanner>
+			<Caption size={96} delay={-30}>
 				Projek lewat
 				<br />
 				<Hi color={C.orange}>2 bulan.</Hi>
 			</Caption>
-			<Caption delay={14} size={68}>
+			<Caption delay={6} size={68}>
 				Client nak caj LAD 💸
 			</Caption>
 			<div style={{display: 'flex', justifyContent: 'center', marginTop: 20}}>
@@ -503,5 +505,5 @@ export const REKOD_SCENES: SceneDef[] = [
 ];
 export const REKOD_FRAMES = totalFrames(REKOD_SCENES);
 
-export const EduRekod: React.FC = () => <Video scenes={REKOD_SCENES} />;
+export const EduRekod: React.FC = () => <Video scenes={REKOD_SCENES} music="music-rekod.mp3" />;
 
