@@ -138,26 +138,40 @@ def typing(t0, t1, g=0.25):
     while t < t1:
         add(click(g * (0.7 + 0.6 * rng.random())), t, pan=rng.uniform(-0.3, 0.3)); t += rng.uniform(0.06, 0.13)
 
-add(buzz(g=0.22), 1.0); add(buzz(g=0.22), 2.33)
-add(pop(700, 0.18), 1.33)                      # headline line 2
-for c in (4.0, 5.667, 7.333, 9.0):
-    add(whoosh(0.35, 0.35), c - 0.15)
-for k in range(5): add(click(0.5), 4.0 + k * 0.367)   # alt-tab between files
-typing(4.2, 5.5)
-add(click(0.4), 5.9); add(whoosh(0.9, 0.15, up=False), 5.8)  # phone scroll
-for k, t in enumerate((7.35, 7.45, 7.55, 7.65)): add(paper(0.3, 0.35), t)
-for t in (7.67, 7.87, 8.07): add(pop(1100, 0.15), t)    # sticky notes
-add(whoosh(0.8, 0.5), 12.6)                    # into the reveal
-add(ding(0.18), 13.6)                          # logo
-add(whoosh(0.4, 0.25), 14.85)                  # laptop rises
-for t in (15.0, 17.5, 20.0, 21.5): add(click(0.55), t)  # tab clicks
-for t in (15.1, 15.3, 15.6): add(pop(1300, 0.08), t)    # KPI tiles
-typing(20.05, 21.3, 0.18)                      # daily log rows
-for t in (21.5, 21.63, 21.77, 21.9): add(pop(1000, 0.1), t)  # photo panels
-for t in (24.0, 25.0, 26.0): add(click(0.35), t)        # word wheel
-add(ding(0.22), 26.35)                         # Siap!
-add(whoosh(0.4, 0.25), 26.8)
-add(pop(800, 0.18), 27.53); add(click(0.4), 27.87); add(pop(1200, 0.18), 28.07)
+add(click(0.5), 0.0); add(whoosh(0.5, 0.3, up=False), 0.0)   # opening bar wipe
+typing(0.27, 1.0, 0.2)                          # headline types on
+add(pop(700, 0.18), 1.13)                       # "tapi report masih"
+for k in range(9): add(pop(900 + k * 60, 0.09), 1.4 + k * 0.1)  # tak siap? letters
+add(pop(500, 0.15), 1.73); add(buzz(g=0.2), 1.75)                # calendar chip
+add(click(0.55), 2.67)                          # cursor selects "tak siap?"
+for c in (4.0, 5.667, 7.333):
+    add(whoosh(0.3, 0.35), c - 0.15)
+for t in (4.67, 5.0, 5.33): add(click(0.55), t)        # alt-tab files
+add(click(0.55), 6.13)                                  # WhatsApp pill
+for k in range(9): add(pop(600 + k * 70, 0.08), 5.87 + k * 0.1)  # photo tiles
+for k in range(9): add(paper(0.2, 0.25), 7.45 + k * 0.07)       # chips scatter
+add(whoosh(0.3, 0.3), 8.85)
+add(whoosh(0.8, 0.5), 12.6)                     # into the reveal
+add(whoosh(0.5, 0.3, up=False), 13.0)           # bar wipe opens
+for k in range(5): add(pop(700 + k * 120, 0.16), 13.47 + k * 0.133)  # N A A I L
+add(whoosh(1.2, 0.35), 14.3)                    # glass cubes fly past
+add(click(0.55), 14.6)
+add(pop(800, 0.18), 15.6)                       # Site / Control
+add(whoosh(0.7, 0.12, up=False), 16.0)          # pen writes "Advanced,"
+add(ding(0.14), 16.75)
+add(whoosh(0.3, 0.3), 16.95)                    # orbit
+add(whoosh(0.6, 0.35, up=True), 18.7)           # chips pulled in
+add(ding(0.18), 19.33)                          # workbook window
+for t in (20.67, 21.83, 22.4): add(click(0.6), t)       # toolbar clicks
+typing(21.85, 22.35, 0.16)
+for t in (22.43, 22.53, 22.63, 22.73): add(pop(1000, 0.1), t)
+add(whoosh(0.3, 0.3), 22.85)
+for t in (23.67, 24.33, 25.0, 25.67): add(click(0.4), t)  # word wheel
+add(whoosh(0.7, 0.1, up=False), 24.67)          # pen writes "projek."
+add(ding(0.22), 26.0)                           # Siap!
+add(whoosh(0.3, 0.3), 26.85)
+add(click(0.6), 27.73); add(pop(1200, 0.18), 28.1); add(click(0.3), 28.0)
+add(whoosh(0.5, 0.35), 29.45)                   # closing bars
 
 # fade out
 fo = int(0.6 * SR); L[-fo:] *= np.linspace(1, 0, fo); R[-fo:] *= np.linspace(1, 0, fo)
