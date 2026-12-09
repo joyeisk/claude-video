@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kira Kalori Harian</title>
-<meta name="claude:search" content="Penjejak kalori harian: ambil atau upload gambar makanan, Claude anggarkan kalori dan makro setiap item, lepas tu simpan ikut hari. Paparan cincin kalori hari ini lawan sasaran, senarai makan macam resit, carta 7 hari dan ringkasan harian. Macam aplikasi food diary atau calorie counter.">
+<meta name="claude:search" content="Penjejak kalori harian: ambil atau upload gambar makanan, Claude anggarkan kalori dan makro setiap item, lepas tu simpan ikut hari. Paparan cincin kalori hari ini lawan sasaran, senarai makan macam resit, penjejak air masak (liter air kosong yang dah diminum, dengan butang tambah segelas atau gambar botol dan gelas), carta 7 hari dan ringkasan harian. Sasaran kalori dan air dikira ikut berat, tinggi, umur dan aktiviti. Macam aplikasi food diary atau calorie counter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    COLOUR and TYPE: hijau pandan dominan, putih, kunyit sebagai aksen; Baloo 2 + Inter
    LAYOUT: jalur pandan di atas (tarikh, cincin, butang), resit + carta minggu di bawah */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1712);--ink:light-dark(#13241c,#e8f1ec);--mute:light-dark(#5d6f66,#9db2a7);
---pan:light-dark(#0f5b3a,#0f3d29);--pan2:light-dark(#e6f2eb,#14281e);--kun:#f4b400;--chi:light-dark(#c8283c,#ff6b7d);--line:light-dark(#dbe5df,#24392e);--card:light-dark(#ffffff,#112019)}
+--pan:light-dark(#0f5b3a,#0f3d29);--pan2:light-dark(#e6f2eb,#14281e);--kun:#f4b400;--chi:light-dark(#c8283c,#ff6b7d);--line:light-dark(#dbe5df,#24392e);--card:light-dark(#ffffff,#112019);--wat:light-dark(#0b6b8a,#8fd8ee)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -48,6 +48,16 @@ button:disabled{opacity:.5;cursor:default}
 .snap .btn{display:inline-flex;align-items:center;gap:8px;font-size:18px;min-height:56px;padding:0 22px}
 .snap input{position:absolute;opacity:0;width:1px;height:1px}
 .status{min-height:24px;margin-top:10px;font-size:14px;opacity:.9}
+.water{margin:0 0 20px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1)}
+.wtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:8px}
+.wtop b{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.wbar{height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
+.wbar i{display:block;height:100%;width:0;background:#8fd8ee;border-radius:6px;transition:width .5s}
+.wnote{font-size:13px;opacity:.9;margin:6px 0 10px;min-height:20px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap}
+.wbtns button{padding:0 14px;font-size:15px}
+.wbtns .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.14);color:#fff}
+.wbtns input{position:absolute;opacity:0;width:1px;height:1px}
 .main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .receipt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
 .receipt::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:8px;background:radial-gradient(circle at 6px 8px,var(--bg) 5px,transparent 6px) 0 0/12px 8px repeat-x}
@@ -70,6 +80,7 @@ button:disabled{opacity:.5;cursor:default}
 .week .tl{position:absolute;left:0;right:0;border-top:2px dashed var(--chi);pointer-events:none}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
 .sum{background:var(--pan2);border-radius:16px;padding:18px}
+.days em{display:block;font-style:normal;font-weight:600;color:var(--wat)}
 .sum p{margin:0 0 10px}
 .sum .ai{white-space:pre-wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
 label.f{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}
@@ -79,16 +90,18 @@ dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:va
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .dlg{padding:20px;max-height:86vh;overflow:auto}
 .dlg img{width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:12px}
-.items{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
-.items td,.items th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
-.items td input{min-height:36px;margin:0;padding:4px 8px}
-.items .n{width:5.5em}
-.items button{min-height:36px;padding:0 10px}
+.items{margin:8px 0}
+.it{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .nm{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.it label{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.it input{display:block;margin-top:2px;padding:6px 8px}
+.it button{padding:0;width:44px}
+.dlg img{width:auto;max-width:100%;max-height:180px;display:block;margin-inline:auto}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
 .note{font-size:13px;color:var(--mute)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px}
 @keyframes s{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}.ring-fg{transition:none}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.ring-fg{transition:none}.wbar i{transition:none}}
 @media(max-width:760px){.hero,.main{grid-template-columns:minmax(0,1fr)}.ringbox{width:min(100%,260px)}}
 </style>
 </head>
@@ -105,6 +118,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     </div>
     <div>
       <div class="macros" id="macros"></div>
+      <div class="water" id="water">
+        <div class="wtop"><span>💧 Air masak dah minum</span><span><b id="wNow">0</b> / <span id="wTgt">2</span> liter</span></div>
+        <div class="wbar" id="wBarBox" role="progressbar" aria-label="Air masak hari ini" aria-valuemin="0" aria-valuenow="0"><i id="wBar"></i></div>
+        <div class="wnote" id="wNote"></div>
+        <div class="wbtns"><label class="btn" for="photoW">📷 Snap air<input type="file" id="photoW" accept="image/*" capture="environment"></label><button id="wMinus" aria-label="Kurang 250 mililiter">−250 ml</button><button id="w250">+ Segelas 250 ml</button><button id="w500">+ Botol 500 ml</button><button id="wEdit">Betulkan</button></div>
+      </div>
       <div class="snap">
         <label class="btn pri" for="photo">📷 Snap makanan<input type="file" id="photo" accept="image/*" capture="environment"></label>
         <button id="manualB">Tulis sendiri</button>
@@ -128,11 +147,20 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <section>
       <h2>7 hari</h2>
       <div class="week" id="week"></div><div class="days" id="days"></div>
-      <p class="note">Garis putus-putus = sasaran. Tekan bar untuk tengok hari tu.</p>
+      <p class="note">Garis putus-putus = sasaran kalori. Tekan bar untuk tengok hari tu. Nombor biru bawah hari = air masak dalam liter.</p>
     </section>
     <section>
       <h2>Sasaran</h2>
+      <label class="f">Berat badan (kg)<input type="number" id="weight" min="30" max="250" step="0.5" inputmode="decimal"></label>
+      <label class="f">Tinggi (cm)<input type="number" id="height" min="120" max="230" step="1" inputmode="numeric"></label>
+      <label class="f">Umur<input type="number" id="age" min="18" max="90" step="1" inputmode="numeric"></label>
+      <label class="f">Aktiviti harian<select id="act"><option value="1.2">Kerja meja, kurang bersenam</option><option value="1.375">Aktif ringan (bersenam 1 hingga 3 hari seminggu)</option><option value="1.55">Aktif sederhana (3 hingga 5 hari seminggu)</option><option value="1.725">Sangat aktif (6 hingga 7 hari seminggu)</option></select></label>
+      <label class="f">Matlamat<select id="gmode"><option value="-750">Turun berat lebih cepat (kurang 750 kcal, tak bawah 1,500)</option><option value="-500">Turun berat sederhana (kurang 500 kcal)</option><option value="0">Kekal berat</option><option value="300">Naik berat (lebih 300 kcal)</option></select></label>
+      <p class="note" id="kHint"></p>
       <label class="f">Kalori sehari (kcal)<input type="number" id="target" min="800" max="6000" step="50" inputmode="numeric"></label>
+
+      <label class="f">Air masak sehari (liter)<input type="number" id="wTarget" min="0.5" max="6" step="0.1" inputmode="decimal"></label>
+      <p class="note" id="wHint"></p>
     </section>
   </div>
 </div></main>
@@ -142,8 +170,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <img id="dImg" alt="" hidden>
   <label class="f">Waktu makan<select id="mType"><option>Sarapan</option><option>Makan tengah hari</option><option>Minum petang</option><option>Makan malam</option><option>Snek</option></select></label>
   <label class="f">Nama hidangan<input id="mName" required></label>
-  <div class="scroll"><table class="items"><thead><tr><th>Item</th><th>Kcal</th><th>Prot g</th><th>Karb g</th><th>Lemak g</th><th></th></tr></thead><tbody id="iBody"></tbody></table></div>
+  <div class="items" id="iBody"></div>
   <button type="button" id="addI">+ Tambah item</button>
+  <label class="f" id="dWRow" style="margin-top:12px">Air masak dalam gambar (ml), ditambah ke jumlah air hari ni<input type="number" id="dWater" min="0" max="5000" step="50" inputmode="numeric" value="0"></label>
   <p class="note" id="aiNote"></p>
   <div class="row"><button type="button" id="cancel">Batal</button><button class="pri" id="save">Simpan</button></div>
 </form></dialog>
@@ -154,10 +183,24 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="row"><button type="button" id="mCancel">Batal</button><button class="pri" id="mGo">Kira</button></div>
 </form></dialog>
 
+<dialog id="wcdlg"><form class="dlg" id="wcform" method="dialog">
+  <h2>Semak air masak</h2>
+  <img id="wcImg" alt="Gambar air" hidden>
+  <label class="f">Isi padu air yang diminum (ml)<input type="number" id="wcMl" min="1" max="5000" step="50" inputmode="numeric" required></label>
+  <p class="note" id="wcNote"></p>
+  <div class="row"><button type="button" id="wcCancel">Batal</button><button class="pri" id="wcSave">Tambah ke hari ni</button></div>
+</form></dialog>
+
+<dialog id="wdlg"><form class="dlg" id="wform" method="dialog">
+  <h2>Betulkan air masak</h2>
+  <label class="f">Jumlah air yang dah diminum hari ni (liter)<input type="number" id="wSet" min="0" max="20" step="0.05" inputmode="decimal" required></label>
+  <div class="row"><button type="button" id="wCancel">Batal</button><button class="pri" id="wSave">Simpan</button></div>
+</form></dialog>
+
 <dialog id="pdlg"><form class="dlg" id="pform" method="dialog">
   <h2>Ada nota?</h2>
   <img id="pImg" alt="Gambar makanan">
-  <label class="f">Pilihan — contoh: “2 biji”, “makan separuh je”, “teh kurang manis”, “goreng guna minyak sikit”<textarea id="pNote"></textarea></label>
+  <label class="f"><span id="pHint">Pilihan — contoh: “2 biji”, “makan separuh je”, “teh kurang manis”, “goreng guna minyak sikit”</span><textarea id="pNote"></textarea></label>
   <div class="row"><button type="button" id="pCancel">Batal</button><button class="pri" id="pGo">Kira kalori</button></div>
 </form></dialog>
 
@@ -170,12 +213,15 @@ const parseD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}
 const addD=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 const n0=v=>Math.round(+v||0);
-let day=ymd(new Date()),meals=[],target=2000,db=null,col=null,useLocal=false,draft=null,editId=null,sample=null;
+let day=ymd(new Date()),meals=[],target=1500,water={},wTarget=2850,weight=95,height=160,age=41,actF=1.2,gDelta=-750,db=null,col=null,useLocal=false,draft=null,editId=null,sample=null;
+const L=ml=>String(Math.round(ml/10)/100);
+const bmr=()=>10*weight+6.25*height-5*age+5,tdee=()=>Math.round(bmr()*actF),sugKcal=()=>Math.max(gDelta<0?1500:1200,Math.round((tdee()+gDelta)/50)*50),sugWater=()=>Math.round(weight*30/50)*50;
+const kHintExtra=()=>{const d=tdee()-sugKcal();return gDelta<0&&d>0?' (kurang '+d+' kcal sehari, lebih kurang '+(d*7/7700).toFixed(1)+' kg seminggu'+(gDelta<0&&tdee()+gDelta<1500?'. Dihadkan pada 1,500 kcal supaya tak terlalu rendah, nak lebih cepat tambah bersenam':'')+')':''};
 
 /* ---------- storan ---------- */
 const LK='kalori.v1';
-function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');meals=o.meals||[];target=o.target||2000}catch(e){}}
-function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({meals,target}))}catch(e){}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LK)||'{}');meals=o.meals||[];target=o.target||2000;water=o.water||{};wTarget=o.wTarget||2850;weight=o.weight||95;height=o.height||160;age=o.age||41;actF=o.actF||1.2;gDelta=o.gDelta??-750;if(!o.target)target=sugKcal()}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({meals,target,water,wTarget,weight,height,age,actF,gDelta}))}catch(e){}}
 async function putMeal(m){
   if(useLocal){const i=meals.findIndex(x=>x.id===m.id);i>=0?meals[i]=m:meals.push(m);saveLocal();render();return}
   await col.doc(m.id).set(m);
@@ -184,9 +230,14 @@ async function delMeal(id){
   if(useLocal){meals=meals.filter(x=>x.id!==id);saveLocal();render();return}
   await col.doc(id).delete();
 }
+async function putWater(d,ml){
+  water[d]=ml;render();
+  if(useLocal){saveLocal();return}
+  try{await col.doc('w'+d).set({kind:'water',date:d,ml})}catch(e){$('status').textContent='Air masak gagal disimpan, cuba lagi.'}
+}
 async function saveTarget(){
   if(useLocal){saveLocal();return}
-  try{await col.doc('settings').set({kind:'settings',target})}catch(e){}
+  try{await col.doc('settings').set({kind:'settings',target,waterTarget:wTarget,weight,height,age,actF,gDelta})}catch(e){}
 }
 async function initStore(){
   let done=false;
@@ -199,9 +250,9 @@ async function initStore(){
     db=d;col=db.collection('data/users/'+id);
     col.onSnapshot(snap=>{
       clearTimeout(t);if(done&&useLocal)return;done=true;
-      const ms=[];
-      snap.docs.forEach(s=>{const v=s.data();if(v.kind==='meal')ms.push({...v});else if(v.kind==='settings'&&v.target)target=v.target});
-      meals=ms;$('store').textContent='Disimpan dalam akaun kau — boleh buka dari telefon atau komputer.';render();
+      const ms=[],ws={};
+      snap.docs.forEach(s=>{const v=s.data();if(v.kind==='meal')ms.push({...v});else if(v.kind==='water'&&v.date)ws[v.date]=+v.ml||0;else if(v.kind==='settings'){if(v.target)target=v.target;if(v.waterTarget)wTarget=v.waterTarget;if(v.weight)weight=v.weight;if(v.height)height=v.height;if(v.age)age=v.age;if(v.actF)actF=v.actF;if(v.gDelta!=null)gDelta=v.gDelta}});
+      meals=ms;water=ws;$('store').textContent='Disimpan dalam akaun kau — boleh buka dari telefon atau komputer.';render();
     },err=>{clearTimeout(t);fallback()});
   }catch(e){clearTimeout(t);fallback()}
 }
@@ -213,7 +264,10 @@ function render(){
   const today=ymd(new Date()),dd=parseD(day);
   $('dTitle').textContent=(day===today?'Hari ini, ':'')+HARI[dd.getDay()]+' '+dd.getDate()+' '+BLN[dd.getMonth()];
   $('next').disabled=day>=today;
-  $('target').value=target;
+  $('target').value=target;$('wTarget').value=wTarget/1000;$('weight').value=weight;$('height').value=height;$('age').value=age;$('act').value=String(actF);$('gmode').value=String(gDelta);
+  $('kHint').textContent='Kiraan Mifflin-St Jeor: tenaga rehat (BMR) lebih kurang '+Math.round(bmr()).toLocaleString('ms-MY')+' kcal, keperluan sehari lebih kurang '+tdee().toLocaleString('ms-MY')+' kcal. Cadangan ikut matlamat: '+sugKcal().toLocaleString('ms-MY')+' kcal'+kHintExtra()+'. Anggaran umum, bukan nasihat perubatan.';
+  $('wHint').textContent='Anggaran umum untuk '+weight+' kg: '+L(weight*30)+' hingga '+L(weight*35)+' liter sehari (30 hingga 35 ml setiap kg). Naik sikit kalau cuaca panas atau banyak bersenam.';
+  renderWater();
   const list=ofDay(day),s=sumOf(list),pct=Math.min(s.kcal/target,1);
   $('ringFg').style.strokeDashoffset=540.35*(1-pct);
   $('ringbox').classList.toggle('over',s.kcal>target);
@@ -232,15 +286,25 @@ function render(){
   $('tot').textContent=s.kcal.toLocaleString('ms-MY')+' kcal';
   renderSummary(list,s);renderWeek(today);
 }
+function renderWater(){
+  const w=water[day]||0,left=wTarget-w;
+  $('wNow').textContent=L(w);$('wTgt').textContent=L(wTarget);
+  $('wBar').style.width=Math.min(100,w/wTarget*100).toFixed(0)+'%';
+  const pb=$('wBarBox');pb.setAttribute('aria-valuenow',w);pb.setAttribute('aria-valuemax',wTarget);
+  $('wNote').textContent=left<=0?'Sasaran air dah cukup, mantap.':'Baki '+L(left)+' liter, lebih kurang '+Math.ceil(left/250)+' gelas lagi.';
+  $('wMinus').disabled=w<=0;
+}
+const waterLine=()=>{const w=water[day]||0;return w?`<p>Air masak dah minum: ${L(w)} liter (${Math.round(w/wTarget*100)}% sasaran).</p>`:''};
 function renderSummary(list,s){
-  if(!list.length){$('sumTxt').innerHTML='<p>Tiada rekod untuk hari ni lagi.</p>';$('aiB').hidden=true;return}
+  if(!list.length){$('sumTxt').innerHTML='<p>Tiada rekod makanan untuk hari ni lagi.</p>'+waterLine();$('aiB').hidden=true;return}
   $('aiB').hidden=!sample;
   const big=[...list].sort((a,b)=>b.kcal-a.kcal)[0];
   const pk=s.kcal?Math.round(s.p*4/s.kcal*100):0,ck=s.kcal?Math.round(s.c*4/s.kcal*100):0,fk=s.kcal?Math.round(s.f*9/s.kcal*100):0;
   const diff=s.kcal-target;
   $('sumTxt').innerHTML=`<p><b>${list.length} kali makan, ${s.kcal.toLocaleString('ms-MY')} kcal.</b> ${diff>0?'Lebih '+diff+' kcal dari sasaran.':'Masih ada '+(-diff)+' kcal lagi.'}</p>
     <p>Paling berat: ${esc(big.name)} (${n0(big.kcal)} kcal).</p>
-    <p>Pecahan tenaga: protein ${pk}% · karbo ${ck}% · lemak ${fk}%.</p>`;
+    <p>Pecahan tenaga: protein ${pk}% · karbo ${ck}% · lemak ${fk}%.</p>
+    ${waterLine()}`;
   $('aiTxt').hidden=true;
 }
 function renderWeek(today){
@@ -248,7 +312,7 @@ function renderWeek(today){
   const vals=ds.map(d=>sumOf(ofDay(d)).kcal),max=Math.max(target*1.2,...vals);
   $('week').innerHTML=ds.map((d,i)=>`<button class="col${d===day?' today':''}${vals[i]>target?' over':''}" data-day="${d}" aria-label="${d}: ${vals[i]} kcal" ${d>today?'disabled':''}><span>${vals[i]||''}</span><i style="height:${(vals[i]/max*85).toFixed(1)}%"></i></button>`).join('')
     +`<div class="tl" style="bottom:${(target/max*85).toFixed(1)}%"></div>`;
-  $('days').innerHTML=ds.map(d=>`<span>${HARI[parseD(d).getDay()].slice(0,3)}</span>`).join('');
+  $('days').innerHTML=ds.map(d=>{const w=water[d]||0;return `<span>${HARI[parseD(d).getDay()].slice(0,3)}<em>${w?L(w)+'L'+(w>=wTarget?' ✓':''):'–'}</em></span>`}).join('');
 }
 
 /* ---------- gambar & Claude ---------- */
@@ -256,8 +320,9 @@ function resize(file,max,q){return new Promise((res,rej)=>{const img=new Image()
 const mealType=()=>{const h=new Date().getHours();return h<11?'Sarapan':h<15?'Makan tengah hari':h<18?'Minum petang':h<22?'Makan malam':'Snek'};
 const PROMPT=`Kau pakar pemakanan yang arif tentang makanan Malaysia dan Asia Tenggara. Kenal pasti setiap makanan dan minuman, anggar saiz hidangan dari apa yang nampak, dan kira kalori serta makro. Guna nilai realistik untuk hidangan kedai/rumah di Malaysia (contoh nasi lemak biasa ~650 kcal, teh tarik ~180 kcal).
 Balas JSON SAHAJA, tanpa teks lain, dalam bentuk:
-{"meal_name":"nama ringkas hidangan","items":[{"name":"nama item","portion":"anggaran saiz","kcal":0,"protein":0,"carbs":0,"fat":0}],"confidence":"tinggi|sederhana|rendah","note":"satu ayat ringkas dalam Bahasa Melayu santai tentang anggaran ini"}
-Jika bukan makanan, pulangkan items kosong dan terangkan dalam note.`;
+{"meal_name":"nama ringkas hidangan","items":[{"name":"nama item","portion":"anggaran saiz","kcal":0,"protein":0,"carbs":0,"fat":0}],"water_ml":0,"confidence":"tinggi|sederhana|rendah","note":"satu ayat ringkas dalam Bahasa Melayu santai tentang anggaran ini"}
+Air kosong atau air masak (tanpa gula, susu atau perisa) JANGAN masukkan dalam items. Anggar isi padunya dalam water_ml (ml): baca saiz pada label botol kalau nampak, atau anggar saiz gelas, dan ikut nota pengguna kalau ada. water_ml 0 kalau tiada air kosong.
+Jika tiada makanan langsung, pulangkan items kosong dan terangkan dalam note.`;
 async function ask(input,opts){
   try{return await sample.json(input,opts)}catch(e){
     if(e&&(e.code==='not_granted'||e.code==='rate_limited'))throw e;
@@ -270,8 +335,10 @@ async function analyse(input,opts,thumb){
   try{
     const r=await ask(input,{...opts,modelTier:'default'});
     const items=(Array.isArray(r.items)?r.items:[]).map(i=>({name:String(i.name||''),portion:String(i.portion||''),kcal:n0(i.kcal),protein:n0(i.protein),carbs:n0(i.carbs),fat:n0(i.fat)}));
+    const wml=n0(r.water_ml);
     $('status').textContent='Siap! Semak dan betulkan kalau perlu.';
-    openDraft({name:String(r.meal_name||items.map(i=>i.name).join(', ')),items},thumb,(r.confidence?'Keyakinan: '+r.confidence+'. ':'')+(r.note||''));
+    if(!items.length&&wml>0){openWater(wml,thumb,(r.confidence?'Keyakinan: '+r.confidence+'. ':'')+(r.note||''));return}
+    openDraft({name:String(r.meal_name||items.map(i=>i.name).join(', ')),items,water:wml},thumb,(r.confidence?'Keyakinan: '+r.confidence+'. ':'')+(r.note||''));
   }catch(e){
     $('status').textContent=e&&e.code==='rate_limited'?'Claude sibuk sekejap, cuba lagi dalam seminit.':e&&e.code==='not_granted'?'Kebenaran untuk Claude tak diberi.':'Tak dapat kira. Cuba lagi atau isi sendiri.';
     if(!(e&&e.code==='rate_limited'))openDraft({name:'',items:[{name:'',kcal:0,protein:0,carbs:0,fat:0}]},thumb,'');
@@ -281,15 +348,49 @@ $('photo').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     const big=await resize(f,1024,.82),sm=await resize(f,200,.6);
-    pending={blob:big.blob,thumb:sm.url};
-    $('pImg').src=big.url;$('pNote').value='';$('pdlg').showModal();
+    pending={blob:big.blob,thumb:sm.url,mode:'food'};
+    $('pImg').src=big.url;$('pNote').value='';$('pHint').textContent=FHINT;$('pdlg').showModal();
   }catch(err){$('status').textContent='Gambar tak boleh dibaca. Cuba JPG atau PNG.'}
 });
 let pending=null;
+const FHINT=$('pHint').textContent,WHINT='Pilihan, contoh: “dah habis satu botol”, “minum separuh je”, “botol 1.5 liter”';
+const WPROMPT=`Kau tengok gambar botol, gelas atau bekas air minuman. Anggar berapa banyak AIR KOSONG (air masak, air mineral) dalam gambar, dalam ml. Baca saiz pada label botol kalau nampak (contoh 500 ml atau 1.5 L). Kalau gelas atau mug, anggar ikut saiz biasa (gelas lebih kurang 250 ml, mug lebih kurang 300 ml) dan paras air yang nampak. Kalau nota pengguna kata dah minum separuh atau habis, ikut nota tu. Kalau minuman bukan air kosong (teh, kopi, jus, air bergula atau berperisa), letak is_plain_water false dan ml 0.
+Balas JSON SAHAJA, tanpa teks lain:
+{"container":"nama bekas ringkas","ml":0,"is_plain_water":true,"confidence":"tinggi|sederhana|rendah","note":"satu ayat ringkas dalam Bahasa Melayu santai tentang anggaran ini"}
+Jika bukan air atau bekas air, letak ml 0 dan terangkan dalam note.`;
+$('photoW').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const big=await resize(f,1024,.82),sm=await resize(f,200,.6);
+    pending={blob:big.blob,thumb:sm.url,mode:'water'};
+    $('pImg').src=big.url;$('pNote').value='';$('pHint').textContent=WHINT;$('pdlg').showModal();
+  }catch(err){$('status').textContent='Gambar tak boleh dibaca. Cuba JPG atau PNG.'}
+});
+function openWater(ml,thumb,note){
+  $('wcImg').hidden=!thumb;if(thumb)$('wcImg').src=thumb;
+  $('wcMl').value=ml;$('wcNote').textContent=note||'';$('wcdlg').showModal();
+}
+async function analyseWater(note,p){
+  if(!sample){$('status').textContent='Claude tak dapat dicapai dari sini, guna butang tambah atau Betulkan.';return}
+  $('status').innerHTML='<span class="spin"></span> Claude tengah tengok air kau…';
+  try{
+    const r=await ask(WPROMPT+(note?'\n\nNota daripada pengguna (WAJIB ikut): '+note:''),{images:[p.blob],modelTier:'default'});
+    const ml=r.is_plain_water===false?0:n0(r.ml);
+    if(ml>0){
+      $('status').textContent='Siap! Semak dan betulkan kalau perlu.';
+      openWater(ml,p.thumb,(r.container?r.container+'. ':'')+(r.confidence?'Keyakinan: '+r.confidence+'. ':'')+(r.note||''));
+    }else $('status').textContent=(r.note||'Tak jumpa air kosong dalam gambar.')+' Kalau ni minuman lain, guna Snap makanan.';
+  }catch(e){
+    $('status').textContent=e&&e.code==='rate_limited'?'Claude sibuk sekejap, cuba lagi dalam seminit.':e&&e.code==='not_granted'?'Kebenaran untuk Claude tak diberi.':'Tak dapat kira air. Guna butang tambah atau Betulkan.';
+  }
+}
+$('wcCancel').onclick=()=>$('wcdlg').close();
+$('wcform').addEventListener('submit',e=>{e.preventDefault();const v=n0($('wcMl').value);if(v<=0)return;$('wcdlg').close();putWater(day,Math.min(20000,(water[day]||0)+v));$('status').textContent='Air masak: tambah '+v+' ml.'});
 $('pCancel').onclick=()=>{pending=null;$('pdlg').close()};
 $('pform').addEventListener('submit',e=>{
   e.preventDefault();if(!pending)return;
   const note=$('pNote').value.trim(),p=pending;pending=null;$('pdlg').close();
+  if(p.mode==='water'){analyseWater(note,p);return}
   analyse(PROMPT+(note?'\n\nNota daripada pengguna (WAJIB ikut, contohnya bilangan atau saiz yang dimakan): '+note:''),{images:[p.blob]},p.thumb);
 });
 $('manualB').onclick=()=>{$('mDesc').value='';$('mdlg').showModal()};
@@ -304,12 +405,14 @@ function openDraft(m,thumb,note,existing){
   $('mName').value=m.name||'';$('mType').value=existing?existing.type:mealType();
   $('dImg').hidden=!thumb;if(thumb)$('dImg').src=thumb;
   $('aiNote').textContent=note||'';
+  $('dWRow').style.display=existing?'none':'block';$('dWater').value=existing?0:n0(m.water);
   drawItems();$('dlg').showModal();
 }
 function drawItems(){
-  $('iBody').innerHTML=draft.items.map((i,k)=>`<tr><td><input data-k="${k}" data-f="name" value="${esc(i.name)}" aria-label="Item"></td>`+
-    ['kcal','protein','carbs','fat'].map(f=>`<td class="n"><input type="number" min="0" inputmode="numeric" data-k="${k}" data-f="${f}" value="${n0(i[f])}" aria-label="${f}"></td>`).join('')+
-    `<td><button type="button" data-x="${k}" aria-label="Buang item">✕</button></td></tr>`).join('');
+  const LB={kcal:'Kcal',protein:'Protein g',carbs:'Karbo g',fat:'Lemak g'};
+  $('iBody').innerHTML=draft.items.map((i,k)=>`<div class="it"><label class="nm">Item ${k+1}${i.portion?' · '+esc(i.portion):''}<input data-k="${k}" data-f="name" value="${esc(i.name)}" placeholder="Nama makanan"></label>`+
+    ['kcal','protein','carbs','fat'].map(f=>`<label>${LB[f]}<input type="number" min="0" inputmode="numeric" data-k="${k}" data-f="${f}" value="${n0(i[f])}"></label>`).join('')+
+    `<button type="button" data-x="${k}" aria-label="Buang item ${k+1}">✕</button></div>`).join('');
 }
 $('iBody').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;const i=draft.items[+t.dataset.k];i[t.dataset.f]=t.dataset.f==='name'?t.value:n0(t.value)});
 $('iBody').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!=null){draft.items.splice(+x,1);drawItems()}});
@@ -323,7 +426,7 @@ $('form').addEventListener('submit',async e=>{
   const m={kind:'meal',id:editId||'m'+Date.now(),date:old?old.date:day,ts:old?old.ts:(day===ymd(now)?now.getTime():parseD(day).getTime()+12*3600e3),
     time:old?old.time:now.toTimeString().slice(0,5),type:$('mType').value,name:$('mName').value.trim()||'Hidangan',items,thumb:draft.thumb||'',...s};
   $('save').disabled=true;
-  try{await putMeal(m);$('dlg').close();$('status').textContent='Disimpan: '+m.name+' ('+m.kcal+' kcal).'}catch(err){$('aiNote').textContent='Gagal simpan, cuba lagi.'}
+  try{await putMeal(m);const wm=editId?0:n0($('dWater').value);if(wm>0)await putWater(day,Math.min(20000,(water[day]||0)+wm));$('dlg').close();$('status').textContent='Disimpan: '+m.name+' ('+m.kcal+' kcal)'+(wm>0?' dan air masak '+L(wm)+' liter.':'.')}catch(err){$('aiNote').textContent='Gagal simpan, cuba lagi.'}
   $('save').disabled=false;
 });
 $('meals').addEventListener('click',async e=>{
@@ -337,7 +440,8 @@ $('aiB').onclick=async()=>{
   const list=ofDay(day),s=sumOf(list);$('aiB').disabled=true;const out=$('aiTxt');out.hidden=false;out.textContent='Claude tengah baca resit kau…';
   const data=list.map(m=>`${m.time} ${m.type}: ${m.name} — ${m.kcal} kcal (P${m.protein} K${m.carbs} L${m.fat})`).join('\n');
   try{
-    await sample(`Kau jurulatih pemakanan yang mesra. Tulis ringkasan harian dalam Bahasa Melayu santai (macam kawan bersembang), maksimum 5 ayat pendek, tanpa markdown. Sebut jumlah kalori lawan sasaran, satu perkara yang bagus, satu yang boleh diperbaiki, dan satu cadangan makan untuk esok. Jangan beri nasihat perubatan.
+    await sample(`Kau jurulatih pemakanan yang mesra. Tulis ringkasan harian dalam Bahasa Melayu santai (macam kawan bersembang), maksimum 6 ayat pendek, tanpa markdown. Sebut jumlah kalori lawan sasaran, satu perkara yang bagus, satu yang boleh diperbaiki, dan satu cadangan makan untuk esok. Sebut juga air masak (air kosong) yang dah diminum, dalam satu ayat. Jangan beri nasihat perubatan.
+Air masak dah minum: ${L(water[day]||0)} liter (sasaran ${L(wTarget)} liter).
 Sasaran: ${target} kcal. Jumlah: ${s.kcal} kcal, protein ${n0(s.p)}g, karbo ${n0(s.c)}g, lemak ${n0(s.f)}g.
 Senarai makan:
 ${data}`,{onText:({text})=>{out.textContent=text},modelTier:'quick',cache:false});
@@ -351,6 +455,21 @@ $('next').onclick=()=>{const t=ymd(new Date());if(day<t){day=addD(day,1);render(
 $('todayB').onclick=()=>{day=ymd(new Date());render()};
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b&&!b.disabled){day=b.dataset.day;render()}});
 $('target').addEventListener('change',e=>{const v=n0(e.target.value);if(v>=800&&v<=6000){target=v;render();saveTarget()}else e.target.value=target});
+
+/* ---------- air masak ---------- */
+$('w250').onclick=()=>putWater(day,Math.min(20000,(water[day]||0)+250));
+$('w500').onclick=()=>putWater(day,Math.min(20000,(water[day]||0)+500));
+$('wMinus').onclick=()=>putWater(day,Math.max(0,(water[day]||0)-250));
+$('wEdit').onclick=()=>{$('wSet').value=L(water[day]||0);$('wdlg').showModal()};
+$('wCancel').onclick=()=>$('wdlg').close();
+$('wform').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat($('wSet').value);if(!(v>=0&&v<=20))return;$('wdlg').close();putWater(day,Math.round(v*1000))});
+const recalc=()=>{target=sugKcal();wTarget=sugWater()};
+$('height').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=120&&v<=230){height=v;recalc();render();saveTarget()}else e.target.value=height});
+$('age').addEventListener('change',e=>{const v=parseInt(e.target.value,10);if(v>=18&&v<=90){age=v;recalc();render();saveTarget()}else e.target.value=age});
+$('act').addEventListener('change',e=>{actF=parseFloat(e.target.value);recalc();render();saveTarget()});
+$('gmode').addEventListener('change',e=>{gDelta=parseInt(e.target.value,10);recalc();render();saveTarget()});
+$('weight').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=30&&v<=250){weight=v;recalc();render();saveTarget()}else e.target.value=weight});
+$('wTarget').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=0.5&&v<=6){wTarget=Math.round(v*1000);render();saveTarget()}else e.target.value=wTarget/1000});
 
 render();initStore();
 (async()=>{try{sample=await claude.use('sample')}catch(e){sample=null}if(!sample)$('status').textContent='Claude tak tersedia di sini — guna “Tulis sendiri” untuk isi manual.';render()})();
