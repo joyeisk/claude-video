@@ -32,20 +32,25 @@ const PACIFICO = loadPacifico('normal', {weights: ['400'], subsets: ['latin']}).
 export const SCENES = {
 	barsIn: {from: 0, dur: 26},
 	toolbar: {from: 20, dur: 92},
-	signature: {from: 112, dur: 118},
-	pill: {from: 230, dur: 36},
-	title: {from: 266, dur: 128},
-	word: {from: 394, dur: 128},
-	orbit: {from: 522, dur: 70},
-	roller: {from: 592, dur: 92},
-	barsOut: {from: 676, dur: 26},
+	signature: {from: 112, dur: 130},
+	pill: {from: 242, dur: 36},
+	title: {from: 278, dur: 128},
+	word: {from: 406, dur: 128},
+	orbit: {from: 534, dur: 70},
+	roller: {from: 604, dur: 92},
+	barsOut: {from: 688, dur: 26},
 };
-export const GAYA_TOTAL = 702;
+export const GAYA_TOTAL = 714;
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const BRAND = [C.green, C.teal, C.navyCard, C.orange];
-const INK = '#141414';
-const PAPER = '#F4F4F2';
+// Palette: NAAIL navy + green + safety amber + blueprint cream.
+// Deliberately NOT the reference's charcoal / cyan / red-orange / olive.
+const AMBER = '#F5B700';
+const STEEL = '#1F3B6E';
+const SKY = '#7FB3E6';
+const INK = C.navyDeep;
+const PAPER = '#F5F1E8';
+const BRAND = [C.green, AMBER, STEEL, PAPER];
 
 const useSpring = (delay = 0, damping = 14, stiffness = 120) => {
 	const frame = useCurrentFrame();
@@ -74,7 +79,7 @@ const Cursor: React.FC<{
 				<path d="M2 2 L2 26 L8 20 L12 30 L16 28 L12 18 L20 18 Z" fill="#111" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
 			</svg>
 			{label ? (
-				<div style={{position: 'absolute', left: 40, top: 52, background: C.orange, color: '#fff', font: `700 26px ${FONT}`, padding: '6px 14px', borderRadius: 8}}>
+				<div style={{position: 'absolute', left: 40, top: 52, background: AMBER, color: C.navy, font: `700 26px ${FONT}`, padding: '6px 14px', borderRadius: 8}}>
 					{label}
 				</div>
 			) : null}
@@ -157,7 +162,7 @@ const ToolbarScene: React.FC = () => {
 					))
 				)}
 			</div>
-			<div style={{position: 'absolute', right: 70, bottom: 260, background: C.orange, color: '#fff', font: `700 30px ${FONT}`, padding: '10px 22px', borderRadius: 10, opacity: pop}}>
+			<div style={{position: 'absolute', right: 70, bottom: 260, background: AMBER, color: C.navy, font: `700 30px ${FONT}`, padding: '10px 22px', borderRadius: 10, opacity: pop}}>
 				Rekod
 			</div>
 			<Cursor path={[[30, 980, 1300], [52, 820, 925], [70, 820, 925], [90, 700, 700]]} clicks={[56]} />
@@ -166,38 +171,41 @@ const ToolbarScene: React.FC = () => {
 };
 
 // ---------- 3. Signature that writes itself, glowing pen tip ----------
+// Each line is an inline-block sized to its own text, so the pen dot (a child
+// at left = reveal%) rides exactly on the edge of the revealed ink.
+const SigLine: React.FC<{text: string; from: number; to: number; size: number}> = ({text, from, to, size}) => {
+	const f = useCurrentFrame();
+	const t = interpolate(f, [from, to], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
+	const writing = t > 0 && t < 1;
+	const hue = interpolate(t, [0, 1], [45, 140]); // amber -> green
+	return (
+		<div style={{position: 'relative', display: 'inline-block'}}>
+			<span style={{font: `400 ${size}px ${SCRIPT}`, color: '#F2EFE6', whiteSpace: 'nowrap', display: 'block', clipPath: `inset(-20% ${(1 - t) * 100}% -20% 0)`}}>
+				{text}
+			</span>
+			<div style={{position: 'absolute', left: `${t * 100}%`, top: `${45 + Math.sin(t * 30) * 18}%`, opacity: writing ? 1 : 0}}>
+				<div style={{position: 'absolute', left: -30, top: -30, width: 60, height: 60, borderRadius: 30, background: `hsl(${hue} 95% 60%)`, filter: 'blur(14px)'}} />
+				<div style={{position: 'absolute', left: 18, top: 26, width: 54, height: 18, borderRadius: 6, background: AMBER}} />
+			</div>
+		</div>
+	);
+};
+
 const Signature: React.FC = () => {
 	const f = useCurrentFrame();
-	const reveal = interpolate(f, [8, 70], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
-	const swoosh = interpolate(f, [70, 92], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-	const tag = useSpring(88, 12);
-	const left = 150;
-	const width = 780;
-	const penX = left + reveal * width;
-	const penY = 930 + Math.sin(reveal * 22) * 40;
-	const glow = reveal > 0 && reveal < 1 ? 1 : 0;
-	const hue = interpolate(reveal, [0, 1], [330, 150]);
+	const swoosh = interpolate(f, [86, 104], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+	const tag = useSpring(100, 12);
 	return (
 		<AbsoluteFill style={{background: INK}}>
-			<div
-				style={{
-					position: 'absolute',
-					left,
-					top: 760,
-					width,
-					textAlign: 'center',
-					font: `400 300px ${SCRIPT}`,
-					color: '#EDEDED',
-					clipPath: `inset(0 ${(1 - reveal) * 100}% 0 0)`,
-				}}
-			>
-				naail
+			<div style={{position: 'absolute', top: 700, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0}}>
+				<SigLine text="Naail Trading" from={6} to={56} size={190} />
+				<SigLine text="& Services" from={56} to={86} size={150} />
 			</div>
 			<svg width="1080" height="1920" style={{position: 'absolute'}}>
 				<path
-					d="M150 1180 C 420 1150, 700 1120, 960 1060"
+					d="M110 1190 C 400 1160, 700 1130, 980 1070"
 					fill="none"
-					stroke="#EDEDED"
+					stroke="#F2EFE6"
 					strokeWidth="4"
 					strokeLinecap="round"
 					pathLength={1}
@@ -208,22 +216,8 @@ const Signature: React.FC = () => {
 			<div
 				style={{
 					position: 'absolute',
-					left: penX - 30,
-					top: penY - 30,
-					width: 60,
-					height: 60,
-					borderRadius: 30,
-					background: `hsl(${hue} 90% 65%)`,
-					filter: 'blur(14px)',
-					opacity: glow,
-				}}
-			/>
-			<div style={{position: 'absolute', left: penX + 20, top: penY + 30, width: 54, height: 18, borderRadius: 6, background: C.orange, opacity: glow}} />
-			<div
-				style={{
-					position: 'absolute',
 					left: 540,
-					top: 1010,
+					top: 1210,
 					transform: `translate(-50%, 0) scale(${tag})`,
 					background: C.green,
 					color: '#fff',
@@ -246,8 +240,8 @@ const PillCta: React.FC = () => {
 	const drift = interpolate(f, [0, 36], [-60, 60]);
 	return (
 		<AbsoluteFill style={{background: PAPER, alignItems: 'center', justifyContent: 'center'}}>
-			<div style={{position: 'absolute', width: 520, height: 300, left: 520 + drift, top: 780, borderRadius: '50%', background: `radial-gradient(circle, ${C.teal}, transparent 70%)`, filter: 'blur(40px)'}} />
-			<div style={{position: 'absolute', width: 420, height: 260, left: 200 - drift, top: 880, borderRadius: '50%', background: `radial-gradient(circle, ${C.orange}, transparent 70%)`, filter: 'blur(40px)', opacity: 0.8}} />
+			<div style={{position: 'absolute', width: 520, height: 300, left: 520 + drift, top: 780, borderRadius: '50%', background: `radial-gradient(circle, ${C.greenBright}, transparent 70%)`, filter: 'blur(40px)'}} />
+			<div style={{position: 'absolute', width: 420, height: 260, left: 200 - drift, top: 880, borderRadius: '50%', background: `radial-gradient(circle, ${AMBER}, transparent 70%)`, filter: 'blur(40px)', opacity: 0.8}} />
 			<div
 				style={{
 					transform: `scale(${0.7 + s * 0.3})`,
@@ -280,7 +274,7 @@ const Confetti: React.FC<{start: number}> = ({start}) => {
 				const x = 540 + Math.cos(a) * r * p;
 				const y = 1300 + Math.sin(a) * r * p * 0.8;
 				const rot = (f - start) * (random(`s${i}`) * 6 - 3);
-				const col = [C.teal, C.orange, C.greenBright, '#B48CFF'][i % 4];
+				const col = [AMBER, C.greenBright, '#FFFFFF', SKY][i % 4];
 				const tri = i % 2 === 0;
 				return (
 					<div
@@ -313,7 +307,7 @@ const KineticTitle: React.FC = () => {
 	const letters = 'Site'.split('');
 	const swap = [FONT, SERIF, MONO, FONT];
 	return (
-		<AbsoluteFill style={{background: `linear-gradient(160deg, #1E2A1E, ${C.navyDeep} 55%)`, opacity: out}}>
+		<AbsoluteFill style={{background: `linear-gradient(160deg, ${STEEL}, ${C.navyDeep} 50%, #08281A)`, opacity: out}}>
 			{/* light streaks */}
 			{[0, 1, 2].map((i) => (
 				<div key={i} style={{position: 'absolute', left: -400, top: 200 + i * 520, width: 2000, height: 60, background: 'rgba(255,255,255,.04)', transform: `rotate(-28deg) translateX(${(f * 6 + i * 200) % 600}px)`}} />
@@ -323,16 +317,16 @@ const KineticTitle: React.FC = () => {
 					{letters.map((l, i) => {
 						const k = Math.floor(f / 6 + i) % 4;
 						return (
-							<span key={i} style={{fontFamily: f < 40 ? swap[k] : FONT, color: i === 1 || i === 2 ? C.teal : '#fff'}}>
+							<span key={i} style={{fontFamily: f < 40 ? swap[k] : FONT, color: i === 1 || i === 2 ? AMBER : '#fff'}}>
 								{l}
 							</span>
 						);
 					})}
 				</div>
-				<div style={{transform: `translateX(${(1 - w2) * 300}px)`, opacity: w2, display: 'inline-block', border: `5px solid ${C.teal}`, padding: '0 22px', marginTop: 10, color: '#fff', font: `800 140px ${FONT}`}}>
+				<div style={{transform: `translateX(${(1 - w2) * 300}px)`, opacity: w2, display: 'inline-block', border: `5px solid ${C.greenBright}`, padding: '0 22px', marginTop: 10, color: '#fff', font: `800 140px ${FONT}`}}>
 					Control
 				</div>
-				<div style={{transform: `translateY(${(1 - w3) * 80}px)`, opacity: w3, marginTop: 6, font: `400 170px ${SCRIPT}`, color: C.orange, borderBottom: `5px solid ${C.teal}`, display: 'inline-block', paddingRight: 30}}>
+				<div style={{transform: `translateY(${(1 - w3) * 80}px)`, opacity: w3, marginTop: 6, font: `400 170px ${SCRIPT}`, color: AMBER, borderBottom: `5px solid ${C.greenBright}`, display: 'inline-block', paddingRight: 30}}>
 					Advanced
 				</div>
 			</div>
@@ -352,7 +346,7 @@ const KineticTitle: React.FC = () => {
 			>
 				<Img src={staticFile('site-frame.png')} style={{width: '100%', display: 'block'}} />
 			</div>
-			<div style={{position: 'absolute', left: 90, top: 1640, transform: `scale(${btn})`, transformOrigin: 'left center', background: C.orange, color: '#fff', font: `800 52px ${FONT}`, padding: '22px 46px', borderRadius: 999}}>
+			<div style={{position: 'absolute', left: 90, top: 1640, transform: `scale(${btn})`, transformOrigin: 'left center', background: C.green, color: '#fff', font: `800 52px ${FONT}`, padding: '22px 46px', borderRadius: 999}}>
 				Beli sekarang
 			</div>
 		</AbsoluteFill>
@@ -364,15 +358,15 @@ const DesignWord: React.FC = () => {
 	const f = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const letters: {ch: string; font: string; color: string; style?: React.CSSProperties}[] = [
-		{ch: 'N', font: FONT, color: '#fff', style: {fontWeight: 900, background: C.navyCard, padding: '0 10px'}},
-		{ch: 'a', font: SERIF, color: C.teal},
-		{ch: 'a', font: MONO, color: '#fff'},
-		{ch: 'i', font: PACIFICO, color: C.orange},
-		{ch: 'L', font: BEBAS, color: C.greenBright},
+		{ch: 'N', font: FONT, color: '#fff', style: {fontWeight: 900, background: C.green, padding: '0 10px'}},
+		{ch: 'A', font: SERIF, color: AMBER},
+		{ch: 'A', font: MONO, color: '#fff'},
+		{ch: 'I', font: PACIFICO, color: C.greenBright},
+		{ch: 'L', font: BEBAS, color: SKY},
 	];
 	const tilesIn = interpolate(f, [62, 80], [0, 1], clamp);
 	return (
-		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, #22301F, ${INK} 70%)`}}>
+		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 45%, ${STEEL}, ${INK} 70%)`}}>
 			<Tiles show={tilesIn} />
 			<div style={{position: 'absolute', top: 760, width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 18}}>
 				{letters.map((l, i) => {
@@ -381,9 +375,9 @@ const DesignWord: React.FC = () => {
 					return (
 						<div key={i} style={{position: 'relative', transform: `translateY(${(1 - p) * 200}px) rotate(${(1 - p) * (i % 2 ? 30 : -30)}deg)`, opacity: p}}>
 							<span style={{font: `260px ${l.font}`, color: l.color, lineHeight: 1, display: 'block', ...l.style}}>{l.ch}</span>
-							<div style={{position: 'absolute', inset: -8, border: `3px dashed ${C.teal}`, opacity: sel}} />
+							<div style={{position: 'absolute', inset: -8, border: `3px dashed ${AMBER}`, opacity: sel}} />
 							{i === 0 ? (
-								<div style={{position: 'absolute', left: -8, bottom: -46, background: C.teal, color: '#fff', font: `700 22px ${FONT}`, padding: '4px 10px', opacity: sel}}>
+								<div style={{position: 'absolute', left: -8, bottom: -46, background: AMBER, color: C.navy, font: `700 22px ${FONT}`, padding: '4px 10px', opacity: sel}}>
 									Inter 900
 								</div>
 							) : null}
@@ -398,7 +392,7 @@ const DesignWord: React.FC = () => {
 
 const Tiles: React.FC<{show: number}> = ({show}) => {
 	const f = useCurrentFrame();
-	const colors = [C.teal, C.orange, C.greenBright, '#7C8CFF', '#FF6FA8', C.green];
+	const colors = [AMBER, C.green, C.greenBright, SKY, '#FFFFFF', STEEL];
 	return (
 		<AbsoluteFill style={{perspective: 1400, opacity: show}}>
 			{new Array(12).fill(0).map((_, i) => {
@@ -421,7 +415,7 @@ const Tiles: React.FC<{show: number}> = ({show}) => {
 							height: size,
 							borderRadius: size * 0.24,
 							background: `linear-gradient(135deg, ${col}, #1b1b2a)`,
-							boxShadow: `0 0 0 4px rgba(255,255,255,.25) inset, 0 20px 40px rgba(0,0,0,.5), -8px 0 0 ${'rgba(255,80,120,.35)'}, 8px 0 0 rgba(80,200,255,.35)`,
+							boxShadow: `0 0 0 4px rgba(255,255,255,.25) inset, 0 20px 40px rgba(0,0,0,.5)`,
 							transform: `scale(${show}) rotateX(${Math.sin(f / 18 + i) * 35}deg) rotateY(${Math.cos(f / 22 + i * 2) * 35}deg)`,
 							filter: z < 0.35 ? 'blur(6px)' : 'none',
 						}}
@@ -440,7 +434,7 @@ const Orbit: React.FC = () => {
 	const collapse = interpolate(f, [40, 62], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
 	return (
 		<AbsoluteFill style={{background: PAPER}}>
-			<div style={{position: 'absolute', left: 540 - 90, top: 960 - 90, width: 180, height: 180, borderRadius: 90, border: `6px solid ${C.teal}`, background: '#fff', boxShadow: '0 10px 40px rgba(0,166,167,.25)'}} />
+			<div style={{position: 'absolute', left: 540 - 90, top: 960 - 90, width: 180, height: 180, borderRadius: 90, border: `6px solid ${C.green}`, background: '#fff', boxShadow: '0 10px 40px rgba(17,145,74,.25)'}} />
 			{ORBIT_ITEMS.map((t, i) => {
 				const p = spring({frame: f - i * 3, fps, config: {damping: 14}});
 				const ang = (i / ORBIT_ITEMS.length) * Math.PI * 2 - Math.PI / 2 + f * 0.012;
@@ -449,7 +443,7 @@ const Orbit: React.FC = () => {
 				const y = 960 + Math.sin(ang) * r * 1.5;
 				return (
 					<div key={t} style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', opacity: p * (1 - collapse), display: 'flex', alignItems: 'center', gap: 12, background: '#fff', borderRadius: 999, padding: '14px 26px', boxShadow: '0 8px 24px rgba(0,0,0,.08)', font: `700 34px ${FONT}`, color: C.navy, whiteSpace: 'nowrap'}}>
-						<div style={{width: 16, height: 16, borderRadius: 8, background: [C.green, C.teal, C.orange][i % 3]}} />
+						<div style={{width: 16, height: 16, borderRadius: 8, background: [C.green, AMBER, C.navy][i % 3]}} />
 						{t}
 					</div>
 				);
