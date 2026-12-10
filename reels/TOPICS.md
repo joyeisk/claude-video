@@ -10,6 +10,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-11 | ReelExcavator | Invoice excavator 10 jam, hari hujan, rekod kosong | Equipment / manpower log | FB + Threads scheduled |
 | 2026-12-12 | ReelLambat | Lambat 2% seminggu → −10.1% dua bulan | S-Curve plan vs actual | FB + Threads scheduled |
 | 2026-12-13 | ReelRfi | RFI tergantung 21 hari, 3 soalan dalam 10 saat | QC / Action: RFI, NCR, serahan | FB + Threads scheduled |
+| 2026-12-10 | ReelDefect | Gambar defect ni ambil kat mana? | Photo Log & Report: ID, aras, zon | FB + Threads draft (video belum attach) |
 
 ## Ideas not yet made (from earlier FB posts)
 - Supervisor lama pindah projek, semua info ikut pindah (Daily Site Log as handover)
@@ -19,4 +20,3 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 - Site Engineer vs Project Engineer (engagement / soalan)
 - 11:42 malam, esok meeting 9 pagi, cari gambar block B dalam WhatsApp
 - Bahan masuk tak direkod (Materials log)
-- Defect photo: dekat mana gambar ni diambil? (Photo ID, aras, zon)

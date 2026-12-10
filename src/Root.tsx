@@ -3,6 +3,7 @@ import {NaailPromo, TOTAL_FRAMES} from './NaailPromo';
 import {ReelExcavator, EXCAVATOR_FRAMES} from './reels/Excavator';
 import {ReelLambat, LAMBAT_FRAMES} from './reels/Lambat';
 import {ReelRfi, RFI_FRAMES} from './reels/Rfi';
+import {ReelDefect, DEFECT_FRAMES} from './reels/Defect';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -13,6 +14,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelExcavator" component={ReelExcavator} durationInFrames={EXCAVATOR_FRAMES} {...v} />
 			<Composition id="ReelLambat" component={ReelLambat} durationInFrames={LAMBAT_FRAMES} {...v} />
 			<Composition id="ReelRfi" component={ReelRfi} durationInFrames={RFI_FRAMES} {...v} />
+			<Composition id="ReelDefect" component={ReelDefect} durationInFrames={DEFECT_FRAMES} {...v} />
 		</>
 	);
 };
