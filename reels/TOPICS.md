@@ -7,10 +7,23 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | Date | Composition | Topic / hook | Product feature | Buffer |
 |---|---|---|---|---|
 | 2026-12-08 | (earlier video) | 3 soalan meeting: progress %, bila lewat, ada gambar | Dashboard, S-Curve, Photo Report | FB posted |
-| 2026-12-11 | ReelExcavator | Invoice excavator 10 jam, hari hujan, rekod kosong | Equipment / manpower log | FB + Threads scheduled |
-| 2026-12-12 | ReelLambat | Lambat 2% seminggu → −10.1% dua bulan | S-Curve plan vs actual | FB + Threads scheduled |
-| 2026-12-13 | ReelRfi | RFI tergantung 21 hari, 3 soalan dalam 10 saat | QC / Action: RFI, NCR, serahan | FB + Threads scheduled |
+| 2026-12-11 | ReelExcavator | Invoice excavator 10 jam, hari hujan, rekod kosong | Equipment / manpower log | FB + Threads posted |
+| 2026-12-12 | ReelLambat | Lambat 2% seminggu → −10.1% dua bulan | S-Curve plan vs actual | FB + Threads posted |
+| 2026-12-13 | ReelRfi | RFI tergantung 21 hari, 3 soalan dalam 10 saat | QC / Action: RFI, NCR, serahan | FB + Threads posted |
 | 2026-12-10 | ReelDefect | Gambar defect ni ambil kat mana? | Photo Log & Report: ID, aras, zon | FB + Threads draft (video belum attach) |
+
+## Results (Buffer metrics, updated 2026-12-14)
+FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
+
+| Reel | FB | Threads | Note |
+|---|---|---|---|
+| ReelExcavator | 7 (9) | 53 | |
+| ReelLambat | 3 (3) | 74 · 1 like · 1 repost | best so far |
+| ReelRfi | 1 (1) | 9 | measured ~1 day after posting |
+
+Takeaways: Threads reaches ~10x more people than the FB page right now (page still small).
+Hooks with a number + a small loss that grows (−2% → −10.1%) did best. Plain question hooks (RFI) did worst.
+Prefer: a concrete number or money in the first 2 seconds; a punchy text-only Threads caption.
 
 ## Ideas not yet made (from earlier FB posts)
 - Supervisor lama pindah projek, semua info ikut pindah (Daily Site Log as handover)
