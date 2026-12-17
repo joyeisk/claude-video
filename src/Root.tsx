@@ -5,6 +5,7 @@ import {ReelLambat, LAMBAT_FRAMES} from './reels/Lambat';
 import {ReelRfi, RFI_FRAMES} from './reels/Rfi';
 import {ReelDefect, DEFECT_FRAMES} from './reels/Defect';
 import {ReelManpower, MANPOWER_FRAMES} from './reels/Manpower';
+import {ReelMalam, MALAM_FRAMES} from './reels/Malam';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelRfi" component={ReelRfi} durationInFrames={RFI_FRAMES} {...v} />
 			<Composition id="ReelDefect" component={ReelDefect} durationInFrames={DEFECT_FRAMES} {...v} />
 			<Composition id="ReelManpower" component={ReelManpower} durationInFrames={MANPOWER_FRAMES} {...v} />
+			<Composition id="ReelMalam" component={ReelMalam} durationInFrames={MALAM_FRAMES} {...v} />
 		</>
 	);
 };

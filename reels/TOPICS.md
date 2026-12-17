@@ -12,6 +12,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-13 | ReelRfi | RFI tergantung 21 hari, 3 soalan dalam 10 saat | QC / Action: RFI, NCR, serahan | FB + Threads posted |
 | 2026-12-10 | ReelDefect | Gambar defect ni ambil kat mana? | Photo Log & Report: ID, aras, zon | FB + Threads draft (video belum attach) |
 | 2026-12-16 | ReelManpower | Beza 2 orang sehari → RM7,800 sebulan → RM93,600 setahun | Manpower ikut trade | FB + Threads draft |
+| 2026-12-17 | ReelMalam | 11:42 malam, esok meeting: 3 fail + 200 mesej → 96 jam setahun | Dashboard, satu workbook | FB + Threads draft |
 
 ## Results (Buffer metrics, updated 2026-12-14)
 FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
@@ -31,7 +32,6 @@ Prefer: a concrete number or money in the first 2 seconds; a punchy text-only Th
 - Namakan gambar progress ikut kerja + tarikh; 400 gambar hujung bulan (Photo Log & Report)
 - Rekod ada tapi bersepah: buku, Excel lain, phone (satu workbook)
 - Site Engineer vs Project Engineer (engagement / soalan)
-- 11:42 malam, esok meeting 9 pagi, cari gambar block B dalam WhatsApp
 
 ## Done outside the daily reel (Buffer drafts or posts, don't repeat)
 - Bahan masuk / lori simen / DO (Materials log): FB + Threads posted 13 Dis
