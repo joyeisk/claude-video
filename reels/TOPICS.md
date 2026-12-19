@@ -14,6 +14,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-16 | ReelManpower | Beza 2 orang sehari → RM7,800 sebulan → RM93,600 setahun | Manpower ikut trade | FB + Threads draft |
 | 2026-12-17 | ReelMalam | 11:42 malam, esok meeting: 3 fail + 200 mesej → 96 jam setahun | Dashboard, satu workbook | FB + Threads draft |
 | 2026-12-18 | ReelDenda | Lewat 1 hari = RM2,000 LAD (contoh) → 30 hari RM60,000; lewat dah mula berbulan lepas | S-Curve jurang plan vs actual (Sep −12.2%) | FB + Threads draft |
+| 2026-12-19 | ReelNcr | 1 NCR tak tutup = RM4,500 buat semula (contoh) → masa serahan RM18,000 | QC / Action: item terbuka (2 RFI · 2 NCR demo) | FB + Threads draft |
 
 ## Results (Buffer metrics, updated 2026-12-14)
 FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
