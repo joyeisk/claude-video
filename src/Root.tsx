@@ -8,6 +8,7 @@ import {ReelManpower, MANPOWER_FRAMES} from './reels/Manpower';
 import {ReelMalam, MALAM_FRAMES} from './reels/Malam';
 import {ReelDenda, DENDA_FRAMES} from './reels/Denda';
 import {ReelNcr, NCR_FRAMES} from './reels/Ncr';
+import {ReelSubcon, SUBCON_FRAMES} from './reels/Subcon';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelMalam" component={ReelMalam} durationInFrames={MALAM_FRAMES} {...v} />
 			<Composition id="ReelDenda" component={ReelDenda} durationInFrames={DENDA_FRAMES} {...v} />
 			<Composition id="ReelNcr" component={ReelNcr} durationInFrames={NCR_FRAMES} {...v} />
+			<Composition id="ReelSubcon" component={ReelSubcon} durationInFrames={SUBCON_FRAMES} {...v} />
 		</>
 	);
 };
