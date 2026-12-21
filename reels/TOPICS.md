@@ -31,6 +31,19 @@ Takeaways: Threads reaches ~10x more people than the FB page right now (page sti
 Hooks with a number + a small loss that grows (−2% → −10.1%) did best. Plain question hooks (RFI) did worst.
 Prefer: a concrete number or money in the first 2 seconds; a punchy text-only Threads caption.
 
+## Results week 2 (Buffer metrics, read 2026-12-21)
+| Reel | FB reach | Threads views | Note |
+|---|---|---|---|
+| ReelDenda | 16 | (draft) | best FB reel so far |
+| ReelMalam | 13 | (draft) | |
+| ReelManpower | 13 | (draft) | |
+| ReelDefect | 9 | 8 | |
+| ReelSubcon | 0 | 0 | posted 20 Dis, too early |
+
+Text-only Threads posts the same week: RFI ("dah hantar dua minggu") 19,337 views · 73 comments · 30 reposts;
+engineer resign 919; projek 4 blok 409; "90% boss" 319. Threads posts with video or image: 7-87 views.
+Takeaway: on Threads, plain text with a relatable story beats video by 10-100x. Reels still help FB (reach 13-16 vs 1-7 week 1).
+
 ## Ideas not yet made (from earlier FB posts)
 - Supervisor lama pindah projek, semua info ikut pindah (Daily Site Log as handover)
 - Namakan gambar progress ikut kerja + tarikh; 400 gambar hujung bulan (Photo Log & Report)
