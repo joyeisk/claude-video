@@ -14,7 +14,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-16 | ReelManpower | Beza 2 orang sehari → RM7,800 sebulan → RM93,600 setahun | Manpower ikut trade | FB + Threads draft |
 | 2026-12-17 | ReelMalam | 11:42 malam, esok meeting: 3 fail + 200 mesej → 96 jam setahun | Dashboard, satu workbook | FB + Threads draft |
 | 2026-12-18 | ReelDenda | Lewat 1 hari = RM2,000 LAD (contoh) → 30 hari RM60,000; lewat dah mula berbulan lepas | S-Curve jurang plan vs actual (Sep −12.2%) | FB + Threads draft |
-| 2026-12-19 | ReelNcr | 1 NCR tak tutup = RM4,500 buat semula (contoh) → masa serahan RM18,000 | QC / Action: item terbuka (2 RFI · 2 NCR demo) | Video only (drafts not created: approval interrupted) |
+| 2026-12-19 | ReelNcr | 1 NCR tak tutup = RM4,500 buat semula (contoh) → masa serahan RM18,000 | QC / Action: item terbuka (2 RFI · 2 NCR demo) | FB + Threads draft (made 21 Dis) |
 | 2026-12-20 | ReelSubcon | Subcon claim 80% = RM96,000, sebenar 65% → terlebih bayar RM18,000 (contoh) | Work Progress: peratus berwajaran (Actual 37.2% demo) | FB + Threads draft |
 | 2026-12-21 | ReelBlok | Overall 37% nampak okay, tapi Blok C baru 14% (contoh); purata sorokkan blok tersangkut | Progress ikut lokasi (Site / Block A-C, chainage) | FB + Threads draft |
 
