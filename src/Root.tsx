@@ -10,6 +10,7 @@ import {ReelDenda, DENDA_FRAMES} from './reels/Denda';
 import {ReelNcr, NCR_FRAMES} from './reels/Ncr';
 import {ReelSubcon, SUBCON_FRAMES} from './reels/Subcon';
 import {ReelBlok, BLOK_FRAMES} from './reels/Blok';
+import {ReelTunggu, TUNGGU_FRAMES} from './reels/Tunggu';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelNcr" component={ReelNcr} durationInFrames={NCR_FRAMES} {...v} />
 			<Composition id="ReelSubcon" component={ReelSubcon} durationInFrames={SUBCON_FRAMES} {...v} />
 			<Composition id="ReelBlok" component={ReelBlok} durationInFrames={BLOK_FRAMES} {...v} />
+			<Composition id="ReelTunggu" component={ReelTunggu} durationInFrames={TUNGGU_FRAMES} {...v} />
 		</>
 	);
 };
