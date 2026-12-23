@@ -488,7 +488,7 @@ def logo_mesh(width=6.2, depth=.22):
         b.faces(vs, fs, 'logo')
     return b
 lg = obj(logo_mesh(), (.7, 43.0, 53.8), -math.pi/2)
-appear(lg, 21.7, .7, off=(-9, 0, 0), grow='xz', ease=back)
+appear(lg, 21.7, .7, off=(-9, 0, 0), grow='xz')
 
 # --- tower crane (the mast runs below ground, so climbing is one move)
 def crane_z(t): return track([(5.6, 2), (7.2, 24), (13.8, 74), (19.8, 74), (21.6, 3)], t)[0]
