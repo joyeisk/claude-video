@@ -18,6 +18,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-20 | ReelSubcon | Subcon claim 80% = RM96,000, sebenar 65% → terlebih bayar RM18,000 (contoh) | Work Progress: peratus berwajaran (Actual 37.2% demo) | FB + Threads draft |
 | 2026-12-21 | ReelBlok | Overall 37% nampak okay, tapi Blok C baru 14% (contoh); purata sorokkan blok tersangkut | Progress ikut lokasi (Site / Block A-C, chainage) | FB + Threads draft |
 | 2026-12-22 | ReelTunggu | 10 orang tunggu rebar 3 jam = RM600 → RM28,800 setahun (contoh); tak ada rekod, tak boleh claim supplier | Daily Site Log + Manpower + Materials | FB reel + Threads text draft |
+| 2026-12-23 | ReelKonkrit | Order konkrit 30 m³, guna 26 m³ → 4 m³ × RM280 → RM22,400 untuk 20 kali tuang (contoh) | Materials vs Work Progress | FB reel + Threads text draft |
 
 ## Results (Buffer metrics, updated 2026-12-14)
 FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
