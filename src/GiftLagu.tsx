@@ -113,7 +113,7 @@ const SONGS = [
 	{from: starts[3], to: starts[4], gift: at(3, 33.7), name: 'LAGU 3', title: 'I HAVE A PEN'},
 ];
 
-const GIFT_ALERT = 30;
+const GIFT_ALERT = 26;
 
 const Header: React.FC = () => {
 	const f = useCurrentFrame();
