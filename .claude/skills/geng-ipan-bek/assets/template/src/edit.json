@@ -1,0 +1,49 @@
+{
+  "band": {"x": 0, "y": 314, "w": 720, "h": 652, "leftEnd": 358, "rightStart": 362},
+  "watermark": "Geng Ipan Bek 🦆",
+  "hook": {"top": "REAKSI IPAN", "bottom": "DAPAT GIFT LAGU 🎁"},
+  "title": ["IPAN DAPAT", "GIFT LAGU", "🎁"],
+  "giftAlert": "GIFT LAGU MASUK! 🎁",
+  "outro": {"line1": ["NAK GIFT", "LAGU APA"], "line2": "LEPAS NI?", "cta": "KOMEN TAJUK LAGU 👇"},
+  "clips": [
+    {"src": [17.05, 18.75], "role": "hook", "shots": [[18.75, "S"]]},
+    {"src": [0.85, 9.35], "song": 1, "shots": [[2.5, "L"], [5.0, "S"], [6.2, "R"], [7.2, "L"], [8.2, "S"], [9.35, "R", 1.03, 1.1]]},
+    {"src": [11.9, 19.4], "song": 2, "shots": [[13.2, "L"], [14.95, "S"], [16.0, "L"], [17.2, "R"], [18.3, "S"], [19.4, "R", 1.03, 1.12]]},
+    {"src": [20.45, 22.25], "song": 3, "guests": true, "shots": [[21.35, "S"], [22.25, "R"]]},
+    {"src": [24.45, 29.35], "song": 3, "guests": true, "shots": [[25.6, "S"], [26.3, "L"], [27.4, "R"], [28.2, "L"], [29.35, "S"]]},
+    {"src": [32.9, 39.95], "song": 4, "guests": true, "shots": [[34.6, "S"], [35.5, "L"], [36.5, "R", 1.5, 1.6, [402, 1128]], [37.6, "S"], [38.5, "L"], [39.95, "S"]]},
+    {"src": [30.6, 32.4], "role": "outro", "mute": true, "guests": true, "shots": [[32.4, "S"]]}
+  ],
+  "songs": [
+    {"title": "MERI JAAN MERE DILBAR", "clip": 1, "gift": 2.6},
+    {"title": "KEMBALI PADA-MU KASIH", "clip": 2, "gift": 14.05},
+    {"title": "ALLAHU ALLAH", "clip": 4, "gift": 24.6},
+    {"title": "I HAVE A PEN", "clip": 5, "gift": 33.7}
+  ],
+  "lyrics": [
+    {"clip": 1, "end": 5.75, "words": [["MERI", 3.1], ["JAAN", 3.6], ["MERE", 4.2], ["DILBAR", 4.7]]},
+    {"clip": 1, "end": 8.7, "words": [["MERA", 6.1], ["AITBAAR", 6.6], ["KAR", 7.3], ["LO", 7.7]]},
+    {"clip": 2, "end": 16.45, "words": [["KINI", 14.2], ["KU", 14.6], ["TELAH", 14.95], ["KEMBALI", 15.4]]},
+    {"clip": 2, "end": 19.4, "words": [["KEMBALI", 16.8], ["PADA-MU", 17.4], ["KASIH", 18.1]]},
+    {"clip": 4, "end": 26.6, "words": [["ALLAHU", 24.8], ["ALLAH", 25.5]]},
+    {"clip": 4, "end": 29.35, "words": [["ALLAHU", 27.2], ["ALLAH", 27.9]]},
+    {"clip": 5, "end": 34.95, "words": [["I", 33.95], ["HAVE", 34.1], ["A PEN", 34.4]]},
+    {"clip": 5, "end": 37.65, "words": [["I", 35.1], ["HAVE", 35.35], ["AN APPLE", 35.7]]},
+    {"clip": 5, "end": 39.95, "words": [["APPLE", 37.85], ["PEN", 38.4]]}
+  ],
+  "notes": [
+    {"clip": 1, "from": 5.1, "to": 6.2, "text": "opponent: masih blur 😶"},
+    {"clip": 1, "from": 6.3, "to": 7.2, "text": "Ipan terus layan 😎", "high": true},
+    {"clip": 1, "from": 8.3, "to": 9.35, "text": "opponent pun join 😆"},
+    {"clip": 2, "from": 15, "to": 16, "text": "feeling habis 🎶", "high": true},
+    {"clip": 2, "from": 16.1, "to": 17.2, "text": "eh, opponent dah senyum 👀"},
+    {"clip": 2, "from": 18.4, "to": 19.4, "text": "terus gelak 😂"},
+    {"clip": 4, "from": 26.4, "to": 27.4, "text": "opponent: 🫢"},
+    {"clip": 5, "from": 35.6, "to": 36.5, "text": "opponent: 🗿"}
+  ],
+  "cover": {
+    "chip": "GENG IPAN BEK 🦆", "title": ["REAKSI", "IPAN"], "sub": "DAPAT GIFT LAGU 🎁",
+    "left": {"t": 2.87, "x": -150, "y": -70, "zoom": 0.8},
+    "right": {"t": 18.3, "x": 200, "y": 0, "zoom": 0.9}
+  }
+}
