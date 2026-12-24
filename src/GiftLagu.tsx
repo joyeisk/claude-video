@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 
 // Media comes from scripts/prep-gift-lagu.py (public/gift-lagu is git-ignored: it is personal footage).
 const localFont = (family: string, file: string, weight: string) => {
@@ -284,3 +284,28 @@ export const GiftLagu: React.FC = () => (
 		<Audio src={staticFile('gift-lagu/mix.wav')} />
 	</AbsoluteFill>
 );
+
+const NEON = '#39FF14';
+
+/** TikTok cover. Everything that matters stays inside the 3:4 centre crop used by the profile grid (y 240-1680). */
+export const Cover: React.FC = () => {
+	// stills cut from band.mp4 (source 2.87s and 18.3s)
+	const face = (file: string, x: number, y: number, z: number) => (
+		<Img src={staticFile(`gift-lagu/${file}.png`)} style={{position: 'absolute', maxWidth: 'none', left: x, top: y, width: 1071 * z, height: 1956 * z}} />
+	);
+	return (
+		<AbsoluteFill style={{background: '#050805'}}>
+			<AbsoluteFill style={{clipPath: 'polygon(0 0, 620px 0, 500px 1920px, 0 1920px)'}}>{face('cover-ipan', -150, -70, 0.8)}</AbsoluteFill>
+			<AbsoluteFill style={{clipPath: 'polygon(620px 0, 1080px 0, 1080px 1920px, 500px 1920px)'}}>{face('cover-opponent', 200, 0, 0.9)}</AbsoluteFill>
+			<AbsoluteFill style={{background: NEON, clipPath: 'polygon(613px 0, 627px 0, 507px 1920px, 493px 1920px)', filter: 'drop-shadow(0 0 18px #39FF14)'}} />
+			<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.55), transparent 20%, transparent 52%, rgba(3,10,3,.95) 72%)'}} />
+			<div style={{position: 'absolute', top: 285, width: 1080, display: 'flex', justifyContent: 'center'}}>
+				<div style={{fontWeight: 900, fontFamily: mont, fontSize: 50, color: NEON, background: 'rgba(0,0,0,.85)', border: `5px solid ${NEON}`, borderRadius: 99, padding: '10px 36px', boxShadow: `0 0 30px ${NEON}88`}}>GENG IPAN BEK 🦆</div>
+			</div>
+			<div style={{position: 'absolute', top: 1165, width: 1080, textAlign: 'center', rotate: '-3deg', fontFamily: anton, whiteSpace: 'nowrap', color: '#fff'}}>
+				<div style={{fontSize: 220, lineHeight: 1.16, ...stroke(24)}}>REAKSI <span style={{color: NEON}}>IPAN</span></div>
+				<div style={{display: 'inline-block', fontSize: 122, lineHeight: 1.25, color: '#000', background: YELLOW, padding: '0 36px', borderRadius: 20}}>DAPAT GIFT LAGU 🎁</div>
+			</div>
+		</AbsoluteFill>
+	);
+};
