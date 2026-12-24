@@ -12,6 +12,7 @@ import {ReelSubcon, SUBCON_FRAMES} from './reels/Subcon';
 import {ReelBlok, BLOK_FRAMES} from './reels/Blok';
 import {ReelTunggu, TUNGGU_FRAMES} from './reels/Tunggu';
 import {ReelKonkrit, KONKRIT_FRAMES} from './reels/Konkrit';
+import {ReelGambar, GAMBAR_FRAMES} from './reels/Gambar';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -31,6 +32,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelBlok" component={ReelBlok} durationInFrames={BLOK_FRAMES} {...v} />
 			<Composition id="ReelTunggu" component={ReelTunggu} durationInFrames={TUNGGU_FRAMES} {...v} />
 			<Composition id="ReelKonkrit" component={ReelKonkrit} durationInFrames={KONKRIT_FRAMES} {...v} />
+			<Composition id="ReelGambar" component={ReelGambar} durationInFrames={GAMBAR_FRAMES} {...v} />
 		</>
 	);
 };

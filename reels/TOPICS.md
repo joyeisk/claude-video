@@ -19,6 +19,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-21 | ReelBlok | Overall 37% nampak okay, tapi Blok C baru 14% (contoh); purata sorokkan blok tersangkut | Progress ikut lokasi (Site / Block A-C, chainage) | FB + Threads draft |
 | 2026-12-22 | ReelTunggu | 10 orang tunggu rebar 3 jam = RM600 → RM28,800 setahun (contoh); tak ada rekod, tak boleh claim supplier | Daily Site Log + Manpower + Materials | FB reel + Threads text draft |
 | 2026-12-23 | ReelKonkrit | Order konkrit 30 m³, guna 26 m³ → 4 m³ × RM280 → RM22,400 untuk 20 kali tuang (contoh) | Materials vs Work Progress | FB reel + Threads text draft |
+| 2026-12-24 | ReelGambar | 600 gambar sebulan semua IMG_xxxx; cari 1 minit sekeping = 10 jam (contoh) | Photo Log & Report (ID, aras, zon; 4 panel) | FB reel + Threads text draft |
 
 ## Results (Buffer metrics, updated 2026-12-14)
 FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
@@ -48,7 +49,6 @@ Takeaway: on Threads, plain text with a relatable story beats video by 10-100x. 
 
 ## Ideas not yet made (from earlier FB posts)
 - Supervisor lama pindah projek, semua info ikut pindah (Daily Site Log as handover)
-- Namakan gambar progress ikut kerja + tarikh; 400 gambar hujung bulan (Photo Log & Report)
 - Rekod ada tapi bersepah: buku, Excel lain, phone (satu workbook)
 - Site Engineer vs Project Engineer (engagement / soalan)
 
