@@ -32,6 +32,8 @@ const CLIPS: Clip[] = [
 	{guests: false, src: [17.05, 18.75], shots: [[18.75, 'S']]},
 	{guests: false, src: [0.85, 9.35], shots: [[2.5, 'L'], [5.0, 'S'], [6.2, 'R'], [7.2, 'L'], [8.2, 'S'], [9.35, 'R', 1.03, 1.1]]},
 	{guests: false, src: [11.9, 19.4], shots: [[13.2, 'L'], [14.95, 'S'], [16.0, 'L'], [17.2, 'R'], [18.3, 'S'], [19.4, 'R', 1.03, 1.12]]},
+	{guests: true, src: [20.45, 22.25], shots: [[21.35, 'S'], [22.25, 'R']]},
+	{guests: true, src: [24.45, 29.35], shots: [[25.6, 'S'], [26.3, 'L'], [27.4, 'R'], [28.2, 'L'], [29.35, 'S']]},
 	{guests: true, src: [32.9, 39.95], shots: [[34.6, 'S'], [35.5, 'L'], [36.5, 'R', 1.5, 1.6, LOW], [37.6, 'S'], [38.5, 'L'], [39.95, 'S']]},
 	{guests: true, src: [30.6, 32.4], shots: [[32.4, 'S']]},
 ];
@@ -102,15 +104,16 @@ const Footage: React.FC = () => (
 
 const modeAt = (f: number): Mode => {
 	const i = starts.filter((s) => s <= f).length - 1;
-	const t = CLIPS[i].src[0] + (f - starts[i]) / FPS;
-	return (CLIPS[i].shots.find(([end]) => t < end - 0.001) ?? CLIPS[i].shots[CLIPS[i].shots.length - 1])[1];
+	const {src, shots} = CLIPS[i];
+	return (shots.find(([end]) => f - starts[i] < fr(end - src[0])) ?? shots[shots.length - 1])[1];
 };
 
 // `gift` is the frame where the gift's lyric card lands in the footage.
 const SONGS = [
 	{from: starts[1], to: starts[2], gift: at(1, 2.6), name: 'LAGU 1', title: 'MERI JAAN MERE DILBAR'},
 	{from: starts[2], to: starts[3], gift: at(2, 14.05), name: 'LAGU 2', title: 'KEMBALI PADA-MU KASIH'},
-	{from: starts[3], to: starts[4], gift: at(3, 33.7), name: 'LAGU 3', title: 'I HAVE A PEN'},
+	{from: starts[3], to: starts[5], gift: at(4, 24.6), name: 'LAGU 3', title: 'ALLAHU ALLAH'},
+	{from: starts[5], to: starts[6], gift: at(5, 33.7), name: 'LAGU 4', title: 'I HAVE A PEN'},
 ];
 
 const GIFT_ALERT = 26;
@@ -151,9 +154,11 @@ const LYRICS: Line[] = [
 	{clip: 1, end: 8.7, words: [['MERA', 6.1], ['AITBAAR', 6.6], ['KAR', 7.3], ['LO', 7.7]]},
 	{clip: 2, end: 16.45, words: [['KINI', 14.2], ['KU', 14.6], ['TELAH', 14.95], ['KEMBALI', 15.4]]},
 	{clip: 2, end: 19.4, words: [['KEMBALI', 16.8], ['PADA-MU', 17.4], ['KASIH', 18.1]]},
-	{clip: 3, end: 34.95, words: [['I', 33.95], ['HAVE', 34.1], ['A PEN', 34.4]]},
-	{clip: 3, end: 37.65, words: [['I', 35.1], ['HAVE', 35.35], ['AN APPLE', 35.7]]},
-	{clip: 3, end: 38.9, words: [['APPLE', 37.85], ['PEN', 38.4]]},
+	{clip: 4, end: 26.6, words: [['ALLAHU', 24.8], ['ALLAH', 25.5]]},
+	{clip: 4, end: 29.35, words: [['ALLAHU', 27.2], ['ALLAH', 27.9]]},
+	{clip: 5, end: 34.95, words: [['I', 33.95], ['HAVE', 34.1], ['A PEN', 34.4]]},
+	{clip: 5, end: 37.65, words: [['I', 35.1], ['HAVE', 35.35], ['AN APPLE', 35.7]]},
+	{clip: 5, end: 38.9, words: [['APPLE', 37.85], ['PEN', 38.4]]},
 ];
 
 const Lyrics: React.FC = () => {
@@ -241,6 +246,13 @@ const Outro: React.FC = () => {
 	);
 };
 
+const Watermark: React.FC = () => (
+	// a touch below dead centre, so it never sits on anyone's eyes
+	<AbsoluteFill style={{top: 120, justifyContent: 'center', alignItems: 'center'}}>
+		<div style={{fontWeight: 900, fontFamily: mont, fontSize: 48, color: '#fff', opacity: 0.75, whiteSpace: 'nowrap', textShadow: '0 0 16px rgba(43,255,58,.8), 0 2px 5px rgba(0,0,0,.9)'}}>Geng Ipan Bek 🦆</div>
+	</AbsoluteFill>
+);
+
 const On: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => (
 	<Sequence from={from} durationInFrames={to - from}>{children}</Sequence>
 );
@@ -249,6 +261,7 @@ export const GiftLagu: React.FC = () => (
 	<AbsoluteFill style={{backgroundColor: '#000'}}>
 		<Footage />
 		<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,.35), transparent 22%, transparent 70%, rgba(0,0,0,.45))'}} />
+		<Watermark />
 		<Header />
 		<On from={0} to={starts[1]}><Hook /></On>
 		<Lyrics />
@@ -265,8 +278,9 @@ export const GiftLagu: React.FC = () => (
 		<On from={at(2, 15)} to={at(2, 16)}><Note text="feeling habis 🎶" top={235} /></On>
 		<On from={at(2, 16.1)} to={at(2, 17.2)}><Note text="eh, opponent dah senyum 👀" /></On>
 		<On from={at(2, 18.4)} to={at(2, 19.4)}><Note text="terus gelak 😂" /></On>
-		<On from={at(3, 35.6)} to={at(3, 36.5)}><Note text="opponent: 🗿" /></On>
-		<On from={starts[4]} to={TOTAL}><Outro /></On>
+		<On from={at(4, 26.4)} to={at(4, 27.4)}><Note text="opponent: 🫢" /></On>
+		<On from={at(5, 35.6)} to={at(5, 36.5)}><Note text="opponent: 🗿" /></On>
+		<On from={starts[6]} to={TOTAL}><Outro /></On>
 		<Audio src={staticFile('gift-lagu/mix.wav')} />
 	</AbsoluteFill>
 );

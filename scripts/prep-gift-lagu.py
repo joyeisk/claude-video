@@ -22,7 +22,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-f", "f32le", "-ac", 
 a = np.frombuffer(raw, np.float32).reshape(-1, 2)
 
 # (source start, source end) -- keep in sync with CLIPS in src/GiftLagu.tsx
-CLIPS = [(17.05, 18.75), (0.85, 9.35), (11.9, 19.4), (32.9, 39.95), (30.6, 32.4)]
+CLIPS = [(17.05, 18.75), (0.85, 9.35), (11.9, 19.4), (20.45, 22.25), (24.45, 29.35), (32.9, 39.95), (30.6, 32.4)]
 total = sum(round((e - s) * 30) for s, e in CLIPS) / 30
 mix = np.zeros((int(total * SR) + 1, 2))
 
@@ -37,7 +37,7 @@ def level(x, target=-17.0):
 t = 0.0; starts = []
 for i, (s, e) in enumerate(CLIPS):
     starts.append(t); n = round((e - s) * 30) / 30
-    if i != 4:  # the outro's room tone is a whine: leave it silent under the sfx
+    if i != len(CLIPS) - 1:  # the outro's room tone is a whine: leave it silent under the sfx
         seg = level(a[int(s * SR):int((s + n) * SR)].astype(float))
         f = int(.02 * SR); r = np.linspace(0, 1, f)[:, None]
         seg[:f] *= r; seg[-f:] *= r[::-1]
@@ -57,10 +57,10 @@ def pop():
 def ding():
     q = T(.9); return (np.sin(2*np.pi*1318*q) + .5*np.sin(2*np.pi*1976*q) + .25*np.sin(2*np.pi*2637*q)) * np.exp(-q * 6)
 
-c, l1, l2, l4, out = starts
+c, l1, l2, l3, l3b, l4, out = starts
 add(0, boom(), .5); add(0, pop(), .4)
-for s in (l1, l2, l4): add(s - .22, whoosh(), .16); add(s, boom(), .55)
-for s in (l1 + 1.75, l2 + 2.15, l4 + .8): add(s, ding(), .2); add(s, pop(), .4)  # gift lands
+for s in (l1, l2, l3, l4): add(s - .22, whoosh(), .16); add(s, boom(), .55)
+for s in (l1 + 1.75, l2 + 2.15, l3b + .15, l4 + .8): add(s, ding(), .2); add(s, pop(), .4)  # gift lands
 add(out, boom(), .5); add(out + .35, pop(), .5); add(out + .8, pop(), .5)
 
 pcm = (np.tanh(mix * 1.1) * .95 * 32767).astype("<i2")
