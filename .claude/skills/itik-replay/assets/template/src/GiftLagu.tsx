@@ -22,7 +22,7 @@ const PINK = '#FF2D6F';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const fr = (s: number) => Math.round(s * FPS);
 
-type Mode = 'L' | 'R' | 'S'; // Ipan full screen | opponent full screen | split
+type Mode = 'L' | 'R' | 'S' | 'T'; // Ipan full screen | opponent full screen | split | split over the source's own transition (no divider)
 type Shot = [end: number, mode: Mode, zoomFrom?: number, zoomTo?: number, focus?: [x: number, y: number]];
 type Clip = {src: [number, number]; shots: Shot[]; song?: number; guests?: boolean; role?: string; mute?: boolean};
 const CLIPS = edit.clips as unknown as Clip[];
@@ -50,18 +50,18 @@ const pop = (f: number, d = 7, from = 1.6) =>
 
 const Band: React.FC<{src: number; mode: Mode; len: number; zoom: [number, number]; focus?: [number, number]; guests: boolean}> = ({src, mode, len, zoom, focus, guests}) => {
 	const f = useCurrentFrame();
-	const punch = interpolate(f, [0, 5], [0.06, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+	const punch = interpolate(f, [0, 8], [0.03, 0], {...clamp, easing: Easing.out(Easing.cubic)});
 	const z = interpolate(f, [0, len], zoom, clamp) + punch;
 	const video = (style: React.CSSProperties) => (
 		<OffthreadVideo muted src={staticFile('media/band.mp4')} trimBefore={fr(src)} style={{position: 'absolute', maxWidth: 'none', ...style}} />
 	);
-	if (mode === 'S') {
+	if (mode === 'S' || mode === 'T') {
 		return (
 			<div style={{position: 'absolute', left: 0, top: 400, width: 1080, height: SPLIT_H, overflow: 'hidden', borderTop: `6px solid ${YELLOW}`, borderBottom: `6px solid ${YELLOW}`, boxSizing: 'border-box'}}>
 				<div style={{position: 'absolute', inset: 0, scale: String(1 + punch * 0.6)}}>
 					{video({width: 1080, height: BAND_H / 2, left: 0, top: -7})}
 				</div>
-				<div style={{position: 'absolute', left: DIVIDER - 5, top: 0, width: 10, height: '100%', background: YELLOW}} />
+				{mode === 'S' ? <div style={{position: 'absolute', left: DIVIDER - 5, top: 0, width: 10, height: '100%', background: YELLOW}} /> : null}
 			</div>
 		);
 	}
@@ -101,10 +101,11 @@ const Footage: React.FC = () => (
 	</>
 );
 
-const modeAt = (f: number): Mode => {
+const modeAt = (f: number) => {
 	const i = starts.filter((s) => s <= f).length - 1;
 	const {src, shots} = CLIPS[i];
-	return (shots.find(([end]) => f - starts[i] < fr(end - src[0])) ?? shots[shots.length - 1])[1];
+	const mode = (shots.find(([end]) => f - starts[i] < fr(end - src[0])) ?? shots[shots.length - 1])[1];
+	return mode === 'T' ? 'S' : mode;
 };
 
 // `gift` is the frame where the gift's lyric card lands in the footage.

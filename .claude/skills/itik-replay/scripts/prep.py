@@ -35,21 +35,24 @@ total = sum(round((e - s) * 30) for s, e in CLIPS) / 30
 mix = np.zeros((int(total * SR) + 1, 2))
 
 def level(x, target=-17.0):
-    """Slow gain rider: evens out the quiet and loud halves of each clip."""
+    """Slow gain rider: evens out the quiet and loud songs."""
     w = int(.4 * SR); p = np.convolve((x ** 2).mean(1), np.ones(w) / w, "same")
     db = 10 * np.log10(p + 1e-9)
-    g = np.clip(target - db, -14, 9); g[db < -42] = np.minimum(g[db < -42], 3)
+    g = np.clip(target - db, -14, 9); g[db < -42] = np.minimum(g[db < -42], 0)  # don't lift room noise in the pauses
     g = np.convolve(g, np.ones(w) / w, "same")
     return x * (10 ** (g / 20))[:, None]
 
+a = level(a.astype(float))
 t = 0.0; starts = []
 for i, (s, e) in enumerate(CLIPS):
     starts.append(t); n = round((e - s) * 30) / 30
     if not E["clips"][i].get("mute"):
-        seg = level(a[int(s * SR):int((s + n) * SR)].astype(float))
+        seg = a[round(s * SR):round((s + n) * SR)].copy()
         f = int(.02 * SR); r = np.linspace(0, 1, f)[:, None]
-        seg[:f] *= r; seg[-f:] *= r[::-1]
-        k = int(t * SR); mix[k:k + len(seg)] += seg
+        # no fade where one clip simply runs on into the next, so the song never dips
+        if i == 0 or abs(CLIPS[i - 1][1] - s) > .001 or E["clips"][i - 1].get("mute"): seg[:f] *= r
+        if i + 1 == len(CLIPS) or abs(CLIPS[i + 1][0] - e) > .001 or E["clips"][i + 1].get("mute"): seg[-f:] *= r[::-1]
+        k = round(t * SR); mix[k:k + len(seg)] += seg
     t += n
 
 def T(d): return np.arange(int(d * SR)) / SR

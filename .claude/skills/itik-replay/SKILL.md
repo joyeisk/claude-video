@@ -22,6 +22,9 @@ video + cover + captions in one go rather than asking for approval at each step.
 - **Keep every song in the source**, including religious ones such as "Allahu Allah". Raise a concern in the
   message if there is one, but drop a song only when they ask.
 - **Watermark "ITIK REPLAY 🦆"** in the middle of the frame, see-through, for the whole video.
+- **Keep the full length and an easy pace.** A cut that dropped the pauses and swapped shots every second or so
+  came back as "kenapa pendekkan" and "tempo laju sangat". Play the source from start to end without gaps, so the songs
+  never jump, and hold each shot about 2 to 3.5 s. Shorten only when they ask.
 - **Always include the cover image and captions**, without being asked.
 
 The account also covers other LIVE moments and random clips. If the clip is not a song-gift moment, or not Ipan, keep the look but change the hook, title, alert and outro text to say
@@ -41,8 +44,8 @@ so never commit it.
 4. **Prepare media.** `<project-dir>/build/venv/bin/python -I $SK/scripts/prep.py <video> <project-dir>`.
    Re-run it after any change to clips, gift times or cover; the slow part is skipped. Use `--force` if `band` changed.
 5. **Draft.** `$SK/scripts/render.sh <project-dir> draft`, then Read `build/check_*.jpg` and fix what the checklist finds.
-6. **Final.** `render.sh <project-dir> final` and `render.sh <project-dir> cover`. A 33 s video takes about
-   3 minutes, so run the final in the background. Read the new check sheets and the cover before sending.
+6. **Final.** `render.sh <project-dir> final` and `render.sh <project-dir> cover`. A 40 s video takes about
+   4 minutes, so run the final in the background. Read the new check sheets and the cover before sending.
 7. **Send** `out/video.mp4` and `out/cover.png` with SendUserFile, captions in the message.
 
 ## edit.json
@@ -54,7 +57,7 @@ The shipped file is the approved video, a worked example. All times are **second
 |---|---|
 | `band` | Picture strip inside the black bars, plus `leftEnd` / `rightStart`: the divider, in pixels from the strip's left edge |
 | `clips` | Pieces to keep, in order. The first is the hook, the last is the outro; those between carry `song` (1, 2, 3...). `mute` silences a clip. `guests: true` blurs the LIVE guest tiles at the bottom in zoomed shots |
-| `clips[].shots` | `[end, mode, zoomFrom?, zoomTo?, [focusX, focusY]?]`. Mode `L` = Ipan full screen, `R` = opponent, `S` = split. The last `end` must equal the clip's end. Use a focus point (in 3x panel pixels) with zoom 1.5 or more when a face sits low or off-centre |
+| `clips[].shots` | `[end, mode, zoomFrom?, zoomTo?, [focusX, focusY]?]`. Mode `L` = Ipan full screen, `R` = opponent, `S` = split, `T` = split for the source's own transitions. The last `end` must equal the clip's end. Use a focus point (in 3x panel pixels) with zoom 1.5 or more when a face sits low or off-centre |
 | `songs` | `title` for the now-playing bar, and `clip` + `gift` for when the card lands |
 | `lyrics` | Lines from the lyric card, with a start time per word |
 | `notes` | Small reaction labels. `high: true` puts the label at the top, for `L` shots |
@@ -62,12 +65,14 @@ The shipped file is the approved video, a worked example. All times are **second
 
 How the approved cut is built:
 
-- **Hook, about 1.7 s:** a split shot of the funniest moment where both are reacting, with the title.
-- **Each song, about 5 to 9 s:** Ipan just before the gift, then **split when the gift lands** (the alert uses the
-  title area, which only a split shot has), then Ipan, opponent, split, ending on the best reaction. Shots last about 1 to 2.5 s.
-- **Cut** silent stretches and the source's own transitions (cube, zoom-out, black frames).
-- **Outro, about 1.8 s:** a quiet split shot asking which song to gift next.
-- Aim for 25 to 35 s in total.
+- **Clips run on from each other:** each clip starts at the exact second the previous one ends, from 0 to the end of
+  the source. The mix then has no dips at the joins. Use times that are whole thirtieths of a second.
+- **Hook, about 1.6 s:** the title over the opening split shot. It is part of the timeline, not a repeated teaser.
+- **Each song:** the band with the song number, then **split when the gift lands** (the alert uses the title area,
+  which only a split shot has), then one long look at Ipan and one at the opponent, on their best reactions.
+- **The source's own transitions** (cube, zoom-out) stay, as a `T` shot: a split without the divider. Start the next
+  song's clip right where the transition ends.
+- **Outro, about 2 s,** added after the end: a quiet split shot, muted, asking which song to gift next.
 
 ## Check before sending
 
