@@ -1,13 +1,14 @@
 ---
-name: geng-ipan-bek
-description: Edit TikTok LIVE recordings of Ipan Bek (split screen, Ipan on the left and his opponent on the right) into a ready-to-post 9:16 TikTok in the approved Geng Ipan Bek style, with song-gift alerts, big lyric captions, punch-ins on both people's reactions, a centre watermark, a cover image and Malay captions. Use this whenever the user uploads a LIVE or PK clip and asks to edit it, or mentions Ipan, Geng Ipan Bek, gift lagu, opponent, video reaksi, FYP or "edit macam hari tu" / "macam video Ipan", even if they only say "edit video ni" about this kind of footage.
+name: itik-replay
+description: Edit TikTok LIVE recordings (split screen, usually Ipan on the left and his opponent on the right) into a ready-to-post 9:16 TikTok for the ITIK REPLAY account, in its approved style, with song-gift alerts, big lyric captions, punch-ins on both people's reactions, a centre watermark, a cover image and Malay captions. Use this whenever the user uploads a LIVE, PK or reaction clip and asks to edit it, or mentions Itik Replay, Ipan, gift lagu, opponent, video reaksi, FYP or "edit macam hari tu" / "macam video Ipan", even if they only say "edit video ni" about this kind of footage.
 ---
 
-# Geng Ipan Bek: TikTok LIVE reaction edit
+# ITIK REPLAY: TikTok LIVE reaction edit
 
-The account is **Geng Ipan Bek 🦆** (@gengipanbek), a fan-managed page about Ipan Bek. Its videos show
-**Ipan's reaction when a viewer sends him a song gift** during LIVE, and the opponent's reaction to it.
-The user approved one edit after several corrections; `assets/template/` is that edit. Reuse its look and
+The account is **ITIK REPLAY 🦆** (@itikreplay; bio: "Singgah, lepak & gelak / LIVE | Reaction | Random / Janji
+happy!"). It was called Geng Ipan Bek before; don't use that name or its hashtags in anything new. The approved
+video shows **Ipan's reaction when a viewer sends him a song gift** during LIVE, and the opponent's reaction to it.
+The user approved that edit after several corrections, and `assets/template/` is that edit. Reuse its look and
 only change the per-video data in `src/edit.json`.
 
 The user writes casual Malay with short forms ("bg" = bagi/give, "gmbr" = gambar, "acc" = account).
@@ -20,10 +21,10 @@ video + cover + captions in one go rather than asking for approval at each step.
 - **Keep the opponent.** Their reaction matters as much as Ipan's. Alternate Ipan, opponent and split shots.
 - **Keep every song in the source**, including religious ones such as "Allahu Allah". Raise a concern in the
   message if there is one, but drop a song only when they ask.
-- **Watermark "Geng Ipan Bek 🦆"** in the middle of the frame, see-through, for the whole video.
+- **Watermark "ITIK REPLAY 🦆"** in the middle of the frame, see-through, for the whole video.
 - **Always include the cover image and captions**, without being asked.
 
-If the clip is not a song-gift moment, keep the look but change the hook, title, alert and outro text to say
+The account also covers other LIVE moments and random clips. If the clip is not a song-gift moment, or not Ipan, keep the look but change the hook, title, alert and outro text to say
 what actually happens in it. A wrong premise was the costliest mistake last time, so when the footage does not
 make the premise clear, ask that one question before editing.
 
@@ -81,6 +82,6 @@ How the approved cut is built:
 ## Message to send with it
 
 Casual Malay: one line on what the video is, two caption choices ending in a question that invites comments, about
-five hashtags starting `#gengipanbek #ipanbek`, and how to set the cover (Edit cover → Upload). Then only the
+five hashtags starting `#itikreplay`, and how to set the cover (Edit cover → Upload). Then only the
 caveats that apply: you can't hear audio, so lyric timing is estimated and worth one listen; and the opponent's
 permission if their face is shown large. Don't promise FYP.

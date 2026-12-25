@@ -1,6 +1,6 @@
 {
   "band": {"x": 0, "y": 314, "w": 720, "h": 652, "leftEnd": 358, "rightStart": 362},
-  "watermark": "Geng Ipan Bek 🦆",
+  "watermark": "ITIK REPLAY 🦆",
   "hook": {"top": "REAKSI IPAN", "bottom": "DAPAT GIFT LAGU 🎁"},
   "title": ["IPAN DAPAT", "GIFT LAGU", "🎁"],
   "giftAlert": "GIFT LAGU MASUK! 🎁",
@@ -42,7 +42,7 @@
     {"clip": 5, "from": 35.6, "to": 36.5, "text": "opponent: 🗿"}
   ],
   "cover": {
-    "chip": "GENG IPAN BEK 🦆", "title": ["REAKSI", "IPAN"], "sub": "DAPAT GIFT LAGU 🎁",
+    "chip": "ITIK REPLAY 🦆", "title": ["REAKSI", "IPAN"], "sub": "DAPAT GIFT LAGU 🎁",
     "left": {"t": 2.87, "x": -150, "y": -70, "zoom": 0.8},
     "right": {"t": 18.3, "x": 200, "y": 0, "zoom": 0.9}
   }
