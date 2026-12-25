@@ -50,7 +50,7 @@ const pop = (f: number, d = 7, from = 1.6) =>
 
 const Band: React.FC<{src: number; mode: Mode; len: number; zoom: [number, number]; focus?: [number, number]; guests: boolean}> = ({src, mode, len, zoom, focus, guests}) => {
 	const f = useCurrentFrame();
-	const punch = interpolate(f, [0, 5], [0.06, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+	const punch = interpolate(f, [0, 5], [0.03, 0], {...clamp, easing: Easing.out(Easing.cubic)});
 	const z = interpolate(f, [0, len], zoom, clamp) + punch;
 	const video = (style: React.CSSProperties) => (
 		<OffthreadVideo muted src={staticFile('media/band.mp4')} trimBefore={fr(src)} style={{position: 'absolute', maxWidth: 'none', ...style}} />
@@ -136,7 +136,7 @@ const SongSlam: React.FC<{name: string}> = ({name}) => {
 	const f = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{opacity: interpolate(f, [18, 23], [1, 0], clamp)}}>
-			<AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 5], [0.8, 0], clamp)}} />
+			<AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 5], [0.3, 0], clamp)}} />
 			<div style={{position: 'absolute', top: 830, left: -60, width: 1200, rotate: '-5deg', background: YELLOW, textAlign: 'center', scale: `1 ${interpolate(f, [0, 4], [0, 1], clamp)}`}}>
 				<div style={{fontFamily: anton, fontSize: 230, lineHeight: 1.25, color: '#000', scale: String(pop(f))}}>{name}</div>
 			</div>
@@ -145,7 +145,7 @@ const SongSlam: React.FC<{name: string}> = ({name}) => {
 };
 
 type Word = [text: string, src: number];
-type Line = {clip: number; end: number; words: Word[]};
+type Line = {clip: number; end: number; high?: boolean; words: Word[]};
 // Read off the lyric card burned into the source; word times follow the vocal.
 const LYRICS = edit.lyrics as unknown as Line[];
 
@@ -156,7 +156,7 @@ const Lyrics: React.FC = () => {
 	const chars = line.words.reduce((n, [w]) => n + w.length + 0.6, 0);
 	const size = Math.min(84, 960 / (chars * 0.8));
 	return (
-		<div style={{position: 'absolute', top: modeAt(f) === 'S' ? 1255 : 1400, left: 60, width: 960, display: 'flex', justifyContent: 'center', gap: size * 0.32, fontWeight: 900, fontFamily: mont, fontSize: size, lineHeight: '100px'}}>
+		<div style={{position: 'absolute', top: modeAt(f) === 'S' ? 1255 : line.high ? 370 : 1400, left: 60, width: 960, display: 'flex', justifyContent: 'center', gap: size * 0.32, fontWeight: 900, fontFamily: mont, fontSize: size, lineHeight: '100px'}}>
 			{line.words.map(([w, t], i) => {
 				const g = f - at(line.clip, t);
 				const next = line.words[i + 1];
@@ -199,7 +199,7 @@ const Stamp: React.FC<{text: string}> = ({text}) => {
 	const f = useCurrentFrame();
 	return (
 		<>
-			<AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 4], [0.5, 0], clamp)}} />
+			<AbsoluteFill style={{background: '#fff', opacity: interpolate(f, [0, 4], [0.2, 0], clamp)}} />
 			<div style={{position: 'absolute', top: 215, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, rotate: '-2deg', scale: String(pop(f, 6, 1.5))}}>
 				<div style={{fontFamily: anton, fontSize: 100, lineHeight: 1.25, color: '#fff', background: PINK, padding: '0 44px', border: '8px solid #fff', borderRadius: 22, whiteSpace: 'nowrap'}}>{text}</div>
 			</div>

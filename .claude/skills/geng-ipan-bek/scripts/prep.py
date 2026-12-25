@@ -42,14 +42,20 @@ def level(x, target=-17.0):
     g = np.convolve(g, np.ones(w) / w, "same")
     return x * (10 ** (g / 20))[:, None]
 
-t = 0.0; starts = []
+t = 0.0; starts = []; a = level(a.astype(float))   # whole source at once, so joined clips match
 for i, (s, e) in enumerate(CLIPS):
     starts.append(t); n = round((e - s) * 30) / 30
     if not E["clips"][i].get("mute"):
-        seg = level(a[int(s * SR):int((s + n) * SR)].astype(float))
-        f = int(.02 * SR); r = np.linspace(0, 1, f)[:, None]
-        seg[:f] *= r; seg[-f:] *= r[::-1]
-        k = int(t * SR); mix[k:k + len(seg)] += seg
+        # "tail": seconds of the song that keep playing, fading, under the next clip. Clips that carry on
+        # from their neighbour in the source are joined without a dip.
+        tail = E["clips"][i].get("tail", 0); last = i == len(CLIPS) - 1
+        joined_in = i > 0 and abs(CLIPS[i - 1][1] - s) < .02 and not E["clips"][i - 1].get("mute")
+        joined_out = not last and abs(CLIPS[i + 1][0] - e) < .02 and not E["clips"][i + 1].get("mute")
+        seg = a[int(round(s * SR)):int(round((s + n + tail) * SR))].copy()
+        fi = int(.02 * SR); fo = int((.8 if last else max(tail, .02)) * SR)
+        if not joined_in: seg[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if not joined_out: seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        k = int(round(t * SR)); seg = seg[:len(mix) - k]; mix[k:k + len(seg)] += seg
     t += n
 
 def T(d): return np.arange(int(d * SR)) / SR
@@ -69,10 +75,10 @@ at = lambda clip, src: starts[clip] + src - CLIPS[clip][0]
 add(0, boom(), .5); add(0, pop(), .4)
 for n, song in enumerate(E["songs"], 1):
     s = next(starts[i] for i, c in enumerate(E["clips"]) if c.get("song") == n)
-    add(s - .22, whoosh(), .16); add(s, boom(), .55)
-    g = at(song["clip"], song["gift"]); add(g, ding(), .2); add(g, pop(), .4)   # gift lands
+    add(s - .22, whoosh(), .08); add(s, boom(), .22)   # quiet: the song is the point
+    g = at(song["clip"], song["gift"]); add(g, ding(), .1); add(g, pop(), .2)   # gift lands
 out = starts[-1]
-add(out, boom(), .5); add(out + .35, pop(), .5)
+add(out, boom(), .15); add(out + .35, pop(), .2)
 
 pcm = (np.tanh(mix * 1.1) * .95 * 32767).astype("<i2")
 with wave.open(f"{OUT}/raw.wav", "wb") as w:

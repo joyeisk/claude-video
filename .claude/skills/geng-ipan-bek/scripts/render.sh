@@ -21,7 +21,7 @@ dst=out/video.mp4; [ "$mode" = draft ] && dst=build/draft.mp4
 # Chrome renders full-range colour; TikTok expects tv-range bt709
 ffmpeg -v error -y -f concat -i build/list.txt -i public/media/mix.wav -map 0:v -map 1:a \
   -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-  -c:v libx264 -preset fast -crf 17 -c:a aac -b:a 256k -shortest -movflags +faststart "$dst"
+  -c:v libx264 -preset fast -crf 17 -af "alimiter=limit=0.7:level=0:attack=2:release=50" -c:a aac -b:a 256k -shortest -movflags +faststart "$dst"
 rm -f build/check_*.jpg
 ffmpeg -v error -y -i "$dst" -vf "fps=2,scale=225:-2,tile=9x4" build/check_%d.jpg
 ls -la "$dst" build/check_*.jpg; echo "expected frames: $n"
