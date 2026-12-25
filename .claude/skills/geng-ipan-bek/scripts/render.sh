@@ -12,6 +12,7 @@ npx remotion bundle src/index.tsx --out-dir=build/bundle --log=error
 if [ "$mode" = cover ]; then npx remotion still build/bundle Cover out/cover.png "${opt[@]}"; ls -la out/cover.png; exit; fi
 n=$(node -p "require('./src/edit.json').clips.reduce((a,c)=>a+Math.round((c.src[1]-c.src[0])*30),0)")
 scale=1; [ "$mode" = draft ] && scale=0.4
+opt+=(--offthreadvideo-cache-size-in-bytes=1500000000) # two renders share the memory; the default cache got killed at 50 s
 half=$((n / 2)); rm -f build/p1.mp4 build/p2.mp4
 npx remotion render build/bundle GiftLagu build/p1.mp4 --frames=0-$((half - 1)) --muted --crf=15 --scale=$scale --concurrency=2 "${opt[@]}" & a=$!
 npx remotion render build/bundle GiftLagu build/p2.mp4 --frames=$half-$((n - 1)) --muted --crf=15 --scale=$scale --concurrency=2 "${opt[@]}" & b=$!
