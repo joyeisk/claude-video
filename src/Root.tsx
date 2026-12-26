@@ -14,6 +14,7 @@ import {ReelTunggu, TUNGGU_FRAMES} from './reels/Tunggu';
 import {ReelKonkrit, KONKRIT_FRAMES} from './reels/Konkrit';
 import {ReelGambar, GAMBAR_FRAMES} from './reels/Gambar';
 import {ReelBersepah, BERSEPAH_FRAMES} from './reels/Bersepah';
+import {ReelSerahan, SERAHAN_FRAMES} from './reels/Serahan';
 
 const v = {fps: 30, width: 1080, height: 1920} as const;
 
@@ -35,6 +36,7 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="ReelKonkrit" component={ReelKonkrit} durationInFrames={KONKRIT_FRAMES} {...v} />
 			<Composition id="ReelGambar" component={ReelGambar} durationInFrames={GAMBAR_FRAMES} {...v} />
 			<Composition id="ReelBersepah" component={ReelBersepah} durationInFrames={BERSEPAH_FRAMES} {...v} />
+			<Composition id="ReelSerahan" component={ReelSerahan} durationInFrames={SERAHAN_FRAMES} {...v} />
 		</>
 	);
 };

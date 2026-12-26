@@ -21,6 +21,7 @@ For background photos and which topic each suits, see `reels/PHOTOS.md`.
 | 2026-12-23 | ReelKonkrit | Order konkrit 30 m³, guna 26 m³ → 4 m³ × RM280 → RM22,400 untuk 20 kali tuang (contoh) | Materials vs Work Progress | FB reel + Threads text draft |
 | 2026-12-24 | ReelGambar | 600 gambar sebulan semua IMG_xxxx; cari 1 minit sekeping = 10 jam (contoh) | Photo Log & Report (ID, aras, zon; 4 panel) | FB reel + Threads text draft |
 | 2026-12-25 | ReelBersepah | Bos tanya siap berapa %; rekod bersepah (1 buku, 3 Excel, 200 mesej, 600 gambar) = 2 jam nak jawab (contoh), akhirnya "40% kot" | Dashboard satu workbook (demo Plan 47.3% · Actual 37.2% · −10.1%) | FB reel + Threads text draft |
+| 2026-12-26 | ReelSerahan | Serahan bahan 14 hari tak berjawab; kos site RM1,500/hari → RM21,000 (contoh); consultant "tak terima pun" | RFI · NCR · Serahan log (item terbuka, tarikh hantar) | FB reel + Threads text draft |
 
 ## Results (Buffer metrics, updated 2026-12-14)
 FB = reach (impressions); Threads = views. Likes / comments / shares / link clicks were 0 unless noted.
